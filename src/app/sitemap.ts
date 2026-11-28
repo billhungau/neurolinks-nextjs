@@ -1,10 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITEMAP_ROUTES } from "@/content/manifest";
-import { insightsArticlePath } from "@/lib/insights";
 import { isSearchIndexable, productionUrl } from "@/lib/site";
 import {
-  getIndexableArticleSlugs,
-  shouldExposeInsightsPublicly,
+  getInsightsSitemapInventory,
 } from "@/lib/payload/insights";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,16 +13,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "/" ? 1 : 0.7,
   }));
 
-  if (await shouldExposeInsightsPublicly()) {
+  const inventory = await getInsightsSitemapInventory();
+  if (inventory.hasPublished) {
     routes.push({
       url: productionUrl("/insights/"),
       changeFrequency: "weekly",
       priority: 0.6,
     });
-    const slugs = await getIndexableArticleSlugs();
-    for (const slug of slugs) {
+    for (const entry of inventory.entries) {
       routes.push({
-        url: productionUrl(insightsArticlePath(slug)),
+        ...entry,
         changeFrequency: "monthly",
         priority: 0.5,
       });
