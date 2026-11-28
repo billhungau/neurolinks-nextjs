@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TreatmentInsightsLinks } from "@/components/insights/TreatmentInsightsLinks";
 import { SiteChrome } from "@/components/SiteChrome";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Reveal } from "@/components/Reveal";
@@ -392,6 +393,8 @@ export default function AboutTmsPage() {
           </Reveal>
         </div>
       </section>
+
+      <TreatmentInsightsLinks slugs={["how-long-does-tms-take-to-work","tms-for-ocd-bc","why-psychiatric-follow-up-matters-during-after-tms"]} />
 
       <section id="faqs" className="tms-section bg-white">
         <div className="tms-wrap">

@@ -10,8 +10,11 @@ import {
   MEDICAL_AUTHORSHIP_STATEMENT,
   isInsightsPublicEnabled,
   isPublishedArticle,
+  insightsArticlePath,
+  resolveInsightCanonical,
 } from "../insights.ts";
-import { isCmsConfigured, safeCmsRead } from "./client.ts";
+import { getPayloadClient, isCmsConfigured, safeCmsRead } from "./client.ts";
+import { productionUrl } from "../site.ts";
 import { mapArticle, mapArticleCards, type InsightsDoc } from "./map.ts";
 import type {
   InsightsArticle,
@@ -36,12 +39,27 @@ const PUBLIC_SORT = ["sortOrder", "-publishedAt"];
 
 const cacheOptions = { revalidate: 3600, tags: [INSIGHTS_CACHE_TAG] };
 
+/** Let configured CMS failures escape the cache rather than cache an empty result. */
+async function readPublished<T>(read: (payload: Awaited<ReturnType<typeof getPayloadClient>>) => Promise<T>, fallback: T): Promise<T> {
+  if (!isCmsConfigured()) return fallback;
+  return read(await getPayloadClient());
+}
+
+/** Optional listings may fail gracefully, outside the cache. */
+async function optionalListing(read: () => Promise<InsightsArticleCard[]>): Promise<InsightsArticleCard[]> {
+  try {
+    return await read();
+  } catch (error) {
+    console.error("[insights] published listing failed", error);
+    return [];
+  }
+}
+
 async function queryPublished(
   where: Where | null = null,
   limit = 100,
 ): Promise<InsightsArticleCard[]> {
-  return safeCmsRead(
-    "published insights query",
+  return readPublished(
     async (payload) => {
       const result = await payload.find({
         collection: "insights",
@@ -86,10 +104,82 @@ const cachedIndexableSlugs = unstable_cache(
   cacheOptions,
 );
 
+/** Fetch the complete published sitemap inventory without loading article bodies. */
+const cachedSitemapInventory = unstable_cache(
+  async () => readPublished(async (payload) => {
+    const entries: { url: string; lastModified?: string }[] = [];
+    let hasPublished = false;
+    let page = 1;
+    const seen = new Set<string>();
+    for (;;) {
+      const result = await payload.find({
+        collection: "insights",
+        where: PUBLISHED,
+        sort: "id",
+        page,
+        limit: 100,
+        depth: 0,
+        draft: false,
+        overrideAccess: true,
+        select: { slug: true, publishedAt: true, lastReviewedAt: true, canonicalUrl: true, indexable: true },
+      });
+      for (const doc of result.docs) {
+        if (!doc.slug) continue;
+        hasPublished = true;
+        if (doc.indexable === false) continue;
+        const path = insightsArticlePath(doc.slug);
+        const url = productionUrl(path);
+        if (resolveInsightCanonical(path, doc.canonicalUrl) !== url || seen.has(url)) continue;
+        seen.add(url);
+        const dates = [doc.publishedAt, doc.lastReviewedAt]
+          .filter((date): date is string => typeof date === "string" && Number.isFinite(Date.parse(date)))
+          .sort((a, b) => Date.parse(b) - Date.parse(a));
+        entries.push({ url, ...(dates[0] ? { lastModified: dates[0] } : {}) });
+      }
+      if (!result.hasNextPage) break;
+      page += 1;
+    }
+    return { hasPublished, entries };
+  }, { hasPublished: false, entries: [] }),
+  ["insights", "sitemap-inventory-v1"],
+  cacheOptions,
+);
+
+export async function getInsightsSitemapInventory() {
+  if (!isInsightsPublicEnabled() || !isCmsConfigured()) return { hasPublished: false, entries: [] };
+  return cachedSitemapInventory();
+}
+
+const cachedTreatmentArticles = unstable_cache(
+  async (slugs: string[]) => readPublished(async (payload) => {
+    const result = await payload.find({
+      collection: "insights",
+      where: { and: [PUBLISHED, { slug: { in: slugs } }] },
+      limit: slugs.length,
+      depth: 1,
+      draft: false,
+      overrideAccess: true,
+      pagination: false,
+    });
+    const docs = (result.docs as unknown as InsightsDoc[]).filter((doc) =>
+      doc.slug && doc.indexable !== false &&
+      resolveInsightCanonical(insightsArticlePath(doc.slug), doc.canonicalUrl) === productionUrl(insightsArticlePath(doc.slug)),
+    );
+    const cards = mapArticleCards(docs);
+    return slugs.flatMap((slug) => cards.filter((card) => card.slug === slug));
+  }, []),
+  ["insights", "treatment-links-v1"],
+  cacheOptions,
+);
+
+export async function getTreatmentArticles(slugs: string[]) {
+  if (!slugs.length || !isInsightsPublicEnabled() || !isCmsConfigured()) return [];
+  return optionalListing(() => cachedTreatmentArticles(slugs));
+}
+
 const cachedArticleBySlug = unstable_cache(
   async (slug: string) =>
-    safeCmsRead(
-      `published article ${slug}`,
+    readPublished(
       async (payload) => {
         const result = await payload.find({
           collection: "insights",
@@ -148,15 +238,15 @@ export async function getInsightsSettings(): Promise<InsightsSettings> {
 }
 
 export async function getPublishedArticles(): Promise<InsightsArticleCard[]> {
-  return cachedPublishedArticles();
+  return optionalListing(cachedPublishedArticles);
 }
 
 export async function getFeaturedArticles(): Promise<InsightsArticleCard[]> {
-  return cachedFeaturedArticles();
+  return optionalListing(cachedFeaturedArticles);
 }
 
 export async function getArticlesByTopic(topic: string): Promise<InsightsArticleCard[]> {
-  return cachedArticlesByTopic(topic);
+  return optionalListing(() => cachedArticlesByTopic(topic));
 }
 
 /** Topic-filtered listing for `/insights/`, or everything when no filter is set. */
