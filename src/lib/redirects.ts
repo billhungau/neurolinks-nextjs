@@ -5,6 +5,8 @@ export type AppRedirect = {
 };
 
 const ENGLISH_LEGACY_PAGES: Array<[string, string]> = [
+  ["/about-ketamine-for-drug-resistant-mental-illness-2-2/", "/ketamine-treatment-resistant-depression-nanaimo/"],
+  ["/about-ketamine-for-drug-resistant-mental-illness-3/", "/ketamine-treatment-resistant-depression-nanaimo/"],
   ["/about-ketamine/", "/ketamine-treatment-resistant-depression-nanaimo/"],
   ["/about-ketamine-for-drug-resistant-mental-illness/", "/ketamine-treatment-resistant-depression-nanaimo/"],
   ["/ketamine-treatment-depression-nanaimo/", "/ketamine-treatment-resistant-depression-nanaimo/"],
@@ -16,6 +18,14 @@ const ENGLISH_LEGACY_PAGES: Array<[string, string]> = [
 
 /** Direct English equivalents of retired French/Chinese pages. */
 const MULTILINGUAL_PAGES: Array<[string, string]> = [
+  // Retired locale-prefixed WordPress URLs reported by Search Console.
+  ["/fr/", "/"],
+  ["/zh-hant/聯絡我們/", "/contact/"],
+  ["/zh-hant/關於-tms/", "/about-tms-treatment-on-psychiatric-illness/"],
+  ["/zh-hans/关于我们/", "/psychiatrist-tms-nanaimo/"],
+  ["/fr/quest-ce-que-le-tms/", "/about-tms-treatment-on-psychiatric-illness/"],
+  ["/zh-hans/关于tms/", "/about-tms-treatment-on-psychiatric-illness/"],
+  ["/fr/a-propos-de-nous/", "/psychiatrist-tms-nanaimo/"],
   ["/quest-ce-que-le-tms/", "/about-tms-treatment-on-psychiatric-illness/"],
   ["/关于tms/", "/about-tms-treatment-on-psychiatric-illness/"],
   ["/關於-tms/", "/about-tms-treatment-on-psychiatric-illness/"],
