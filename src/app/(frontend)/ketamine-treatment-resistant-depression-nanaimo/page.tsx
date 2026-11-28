@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TreatmentInsightsLinks } from "@/components/insights/TreatmentInsightsLinks";
 import { SiteChrome } from "@/components/SiteChrome";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Reveal } from "@/components/Reveal";
@@ -394,6 +395,8 @@ export default function KetaminePage() {
           </Reveal>
         </div>
       </section>
+
+      <TreatmentInsightsLinks slugs={["ketamine-treatment-depression-benefits-risks-what-to-expect"]} />
 
       <section id="faqs" className="tms-section bg-white">
         <div className="tms-wrap">
