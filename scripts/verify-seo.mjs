@@ -289,7 +289,13 @@ async function main() {
       fail("sitemap includes multilingual URLs");
     }
     if (sitemap.text.includes("vercel.app")) fail("sitemap includes vercel.app");
-    if (/lastmod/i.test(sitemap.text)) fail("sitemap invents lastmod dates");
+    for (const entry of sitemap.text.matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
+      const loc = entry[1].match(/<loc>(.*?)<\/loc>/i)?.[1] || "";
+      const lastmod = entry[1].match(/<lastmod>(.*?)<\/lastmod>/i)?.[1];
+      if (lastmod && (!/^https:\/\/neurolinks\.ca\/insights\/[^/]+\/$/.test(loc) || !Number.isFinite(Date.parse(lastmod)))) {
+        fail("invalid or unexpected sitemap lastmod: " + loc);
+      }
+    }
     pass("sitemap contains canonical English pages only");
   } else if (/<loc>/i.test(sitemap.text)) {
     fail("preview sitemap should be empty");
