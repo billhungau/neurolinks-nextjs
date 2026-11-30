@@ -8,7 +8,7 @@ export const LANDING_HEADLINE =
   "Advanced Treatment for Depression When Medication Hasn’t Helped Enough";
 
 export const LANDING_SUPPORTING_LINES = [
-  "Psychiatrist-led TMS and ketamine treatment in Nanaimo",
+  "Psychiatrist-led psychiatric care and TMS in Nanaimo",
   "Assessment, treatment planning and monitoring tailored to your clinical history.",
 ] as const;
 
@@ -53,18 +53,11 @@ export const LANDING_COVERAGE = [
   },
   {
     title: "Other treatment coverage",
-    body: "Coverage for TMS or ketamine can vary by insurer, benefit plan, or funding source. Our team can explain what documentation may be needed.",
+    body: "Coverage for TMS can vary by insurer, benefit plan, or funding source. Our team can explain what documentation may be needed.",
     icon: "other",
   },
 ] as const;
 
-/**
- * Card bodies reuse approved TMS and ketamine wording. The bold benefits
- * are requested landing-only claims pending clinical/evidence approval.
- * Injection route is omitted: the homepage says intramuscular and
- * subcutaneous, the ketamine page says intramuscularly or subcutaneously,
- * and the landing FAQ says intramuscular only.
- */
 export const LANDING_TREATMENTS = [
   {
     href: "/about-tms-treatment-on-psychiatric-illness/",
@@ -78,20 +71,6 @@ export const LANDING_TREATMENTS = [
     linkLabel: "Learn more about TMS",
     video: "tms",
     playLabel: "Play TMS explainer video",
-  },
-  {
-    href: "/ketamine-treatment-resistant-depression-nanaimo/",
-    title: "Ketamine Therapy",
-    benefit:
-      "Rapid improvement begins within hours or days—considerably faster than with conventional antidepressants.",
-    points: [
-      "An experienced registered nurse provides preparation, support during treatment and post-session reflection, with vital-sign monitoring.",
-      "A psychiatrist oversees each session in a medically supervised clinic setting.",
-    ],
-    ctaLabel: "Ask about ketamine",
-    linkLabel: "Learn more about ketamine",
-    video: "ketamine",
-    playLabel: "Play ketamine explainer video",
   },
 ] as const;
 
@@ -130,6 +109,6 @@ export const LANDING_NEXT_STEPS = [
   {
     index: "04",
     title: "After the assessment",
-    body: "TMS, ketamine, or another option may be recommended when clinically appropriate. Treatment coverage is separate from the assessment.",
+    body: "TMS or another option may be recommended when clinically appropriate. Treatment coverage is separate from the assessment.",
   },
 ] as const;
