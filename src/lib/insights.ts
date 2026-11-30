@@ -8,7 +8,7 @@ export const INSIGHTS_EYEBROW = "NeuroLinks Insights";
 export const INSIGHTS_HEADING =
   "Evidence, treatment and practical guidance from a specialist neuropsychiatric clinic.";
 export const INSIGHTS_SUPPORTING =
-  "Clear, evidence-informed guidance on TMS, ketamine, treatment-resistant depression and navigating specialist mental healthcare.";
+  "Clear, evidence-informed guidance on TMS, treatment-resistant depression and navigating specialist mental healthcare.";
 
 export const PATIENT_INFORMATION_WARNING =
   "Do not enter identifiable patient information into article content, images, captions or editorial notes.";
