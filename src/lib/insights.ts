@@ -50,7 +50,7 @@ export type InsightsTopicSlug = (typeof INSIGHTS_TOPICS)[number]["slug"];
 export const TOPIC_PAGE_HREFS: Record<InsightsTopicSlug, string> = {
   "veterans-and-coverage": "/veterans/",
   tms: "/about-tms-treatment-on-psychiatric-illness/",
-  "ketamine-and-spravato": "/ketamine-treatment-resistant-depression-nanaimo/",
+  "ketamine-and-spravato": "/services/",
   "treatment-resistant-depression": "/services/",
   depression: "/about-tms-treatment-on-psychiatric-illness/",
   "ptsd-and-anxiety": "/veterans/",
@@ -152,7 +152,7 @@ export function defaultCtaHref(
     return "/veterans/#veterans-contact";
   }
   if (topics?.includes("ketamine-and-spravato")) {
-    return "/ketamine-treatment-resistant-depression-nanaimo/";
+    return "/services/";
   }
   if (topics?.includes("tms")) return "/contact/";
   if (topics?.includes("treatment-resistant-depression")) {

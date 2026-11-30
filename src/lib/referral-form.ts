@@ -5,7 +5,7 @@ export const REFERRAL_PDF_URL = "/documents/physician-referral-form.pdf";
 export const REFERRAL_SUCCESS_MESSAGE =
   "Thank you. The referral has been submitted to NeuroLinks.";
 export const REFERRAL_ERROR_MESSAGE =
-  "We could not submit the referral. Please try again or use the PDF and fax option.";
+  "We could not submit the referral. Please try again or contact the clinic for referral assistance.";
 export const REFERRAL_UPSTREAM_LOG = "referral_upstream_event";
 export const EXPECTED_JOTFORM_REFERRAL_FORM_ID = "262418577500054";
 export const JOTFORM_PHONE_MASK_HINT = "Format: (000) 000-0000.";

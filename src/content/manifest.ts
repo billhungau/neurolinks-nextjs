@@ -15,7 +15,7 @@ export const PAGE_MANIFEST = [
     title: "Transcranial Magnetic Stimulation (TMS) in Nanaimo, BC – NeuroLinks",
     seoTitle: "Psychiatric Assessment & TMS in Nanaimo, BC | NeuroLinks",
     seoDescription:
-      "NeuroLinks Clinic in Nanaimo, BC offers Transcranial Magnetic Stimulation (TMS) and Ketamine therapy for treatment-resistant depression, OCD, and PTSD.",
+      "NeuroLinks Clinic in Nanaimo, BC offers Transcranial Magnetic Stimulation (TMS) and psychiatric assessment for treatment-resistant depression, OCD, and PTSD.",
     inSitemap: true,
   },
   {
@@ -61,7 +61,7 @@ export const PAGE_MANIFEST = [
     title: "Physician Referral",
     seoTitle: "Refer a Patient for Psychiatric Assessment or TMS | NeuroLinks",
     seoDescription:
-      "Refer a patient to NeuroLinks for psychiatric assessment or TMS in Nanaimo, BC. Complete the online form or fax the PDF referral.",
+      "Refer a patient to NeuroLinks for psychiatric assessment or TMS in Nanaimo, BC. Complete the online form or contact the clinic for referral assistance.",
     inSitemap: true,
   },
   {
