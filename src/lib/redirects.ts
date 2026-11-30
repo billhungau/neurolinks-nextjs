@@ -5,14 +5,15 @@ export type AppRedirect = {
 };
 
 const ENGLISH_LEGACY_PAGES: Array<[string, string]> = [
-  ["/about-ketamine-for-drug-resistant-mental-illness-2-2/", "/ketamine-treatment-resistant-depression-nanaimo/"],
-  ["/about-ketamine-for-drug-resistant-mental-illness-3/", "/ketamine-treatment-resistant-depression-nanaimo/"],
-  ["/about-ketamine/", "/ketamine-treatment-resistant-depression-nanaimo/"],
-  ["/about-ketamine-for-drug-resistant-mental-illness/", "/ketamine-treatment-resistant-depression-nanaimo/"],
-  ["/ketamine-treatment-depression-nanaimo/", "/ketamine-treatment-resistant-depression-nanaimo/"],
+  ["/services-psychiatric-tms-ketamine-treatment/", "/services/"],
+  ["/about-ketamine-for-drug-resistant-mental-illness-2-2/", "/services/"],
+  ["/about-ketamine-for-drug-resistant-mental-illness-3/", "/services/"],
+  ["/about-ketamine/", "/services/"],
+  ["/about-ketamine-for-drug-resistant-mental-illness/", "/services/"],
+  ["/ketamine-treatment-depression-nanaimo/", "/services/"],
   ["/about-psychiatrist-transcranial-magnetic-stimulation/", "/psychiatrist-tms-nanaimo/"],
   ["/psychiatrist-tms-treatment-nanaimo/", "/psychiatrist-tms-nanaimo/"],
-  ["/services-psychiatric-consultation-tms-treatment/", "/services-psychiatric-tms-ketamine-treatment/"],
+  ["/services-psychiatric-consultation-tms-treatment/", "/services/"],
   ["/neurolinks-psychiatry/", "/neurolinks-psychiatry-nanaimo-bc/"],
 ];
 
@@ -31,15 +32,15 @@ const MULTILINGUAL_PAGES: Array<[string, string]> = [
   ["/關於-tms/", "/about-tms-treatment-on-psychiatric-illness/"],
   ["/經顱磁刺激/", "/about-tms-treatment-on-psychiatric-illness/"],
   ["/经颅磁刺激/", "/about-tms-treatment-on-psychiatric-illness/"],
-  ["/sur-le-traitement-a-la-ketamine-des-maladies-psychiatriques/", "/ketamine-treatment-resistant-depression-nanaimo/"],
-  ["/什麼是氯胺酮治療？/", "/ketamine-treatment-resistant-depression-nanaimo/"],
-  ["/关于氯胺酮治疗精神疾病/", "/ketamine-treatment-resistant-depression-nanaimo/"],
+  ["/sur-le-traitement-a-la-ketamine-des-maladies-psychiatriques/", "/services/"],
+  ["/什麼是氯胺酮治療？/", "/services/"],
+  ["/关于氯胺酮治疗精神疾病/", "/services/"],
   ["/聯絡我們/", "/contact/"],
   ["/联络我们/", "/contact/"],
   ["/關於我們/", "/psychiatrist-tms-nanaimo/"],
   ["/关于我们/", "/psychiatrist-tms-nanaimo/"],
-  ["/服務/", "/services-psychiatric-tms-ketamine-treatment/"],
-  ["/服务/", "/services-psychiatric-tms-ketamine-treatment/"],
+  ["/服務/", "/services/"],
+  ["/服务/", "/services/"],
   // French homepage equivalent (TMS and ketamine), not the TMS-only article.
   ["/stimulation-magnetique-transcranienne/", "/"],
 ];
