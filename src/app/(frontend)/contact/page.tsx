@@ -8,7 +8,7 @@ import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact NeuroLinks | Nanaimo TMS & Ketamine Clinic",
+  title: "Contact NeuroLinks | Nanaimo Psychiatry & TMS Clinic",
   description:
     "Contact NeuroLinks at 202-6010 Brickyard Road, Nanaimo. Phone 250-739-5530 or email contact@neurolinks.ca.",
   path: "/contact/",
