@@ -64,7 +64,7 @@ test("article paths keep trailing slashes and topic slugs are known", () => {
     "/veterans/#veterans-contact",
   );
   assert.equal(defaultCtaHref(["tms"]), "/contact/");
-  assert.equal(defaultCtaHref(["ketamine-and-spravato"]), "/ketamine-treatment-resistant-depression-nanaimo/");
+  assert.equal(defaultCtaHref(["ketamine-and-spravato"]), "/contact/");
   assert.equal(defaultCtaHref([]), "/contact/");
 });
 
@@ -79,4 +79,15 @@ test("heading ids are stable, unique and reading time rounds up from words", () 
   assert.equal(readingTimeMinutes(0), 1);
   assert.equal(readingTimeMinutes(220), 1);
   assert.equal(readingTimeMinutes(400, 6), 6);
+});
+
+
+test("public Insights screen holds regulated substance material but not unrelated articles", async () => {
+  const { containsRegulatedSubstanceReference, PUBLIC_INSIGHTS_TOPICS } = await import("./insights.ts");
+  assert.equal(containsRegulatedSubstanceReference({ title: "How long does TMS take to work?", ctaHref: "/services-psychiatric-tms-ketamine-treatment/#assessment" }), false);
+  assert.equal(containsRegulatedSubstanceReference({ body: { root: { children: [{ text: "Esketamine" }] } } }), true);
+  assert.equal(containsRegulatedSubstanceReference({ title: "SPRAVATO" }), true);
+  assert.equal(containsRegulatedSubstanceReference({ topics: ["ketamine-and-spravato"] }), true);
+  assert.equal(containsRegulatedSubstanceReference({ title: "Ketamine treatment" }), true);
+  assert.equal(PUBLIC_INSIGHTS_TOPICS.some((topic) => String(topic.slug) === "ketamine-and-spravato"), false);
 });
