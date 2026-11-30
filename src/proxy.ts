@@ -67,9 +67,23 @@ function rewriteAISourceDocuments(request: NextRequest) {
  *
  * Do not redirect vercel.app or preview hosts to production.
  */
+/** Public promotional materials withdrawn while the regulatory review is ongoing. */
+function isWithdrawnPublicPath(value: string) {
+  let path = value.toLowerCase();
+  try { path = decodeURIComponent(path); } catch { /* keep original path */ }
+  if (path.startsWith("/media/") || path.startsWith("/wp-content/") || path.startsWith("/documents/")) {
+    return /ketamine|esketamine|spravato|physician[_-]referral[_-]form|neurolinks-hero-retouched|home-hero-(banner|desktop|portrait)|hero-treatment-modalities|\/og\/home\.jpg/.test(path);
+  }
+  return false;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const host = hostnameFromHostHeader(request.headers.get("host"));
+  const imageSource = pathname === "/_next/image" ? request.nextUrl.searchParams.get("url") : null;
+  if (isWithdrawnPublicPath(pathname) || (imageSource && isWithdrawnPublicPath(imageSource))) {
+    return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
+  }
 
   if (host === WWW_HOST) {
     const destination = new URL(`${PRODUCTION_ORIGIN}${withTrailingSlash(pathname)}`);
@@ -107,6 +121,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Include extensioned files so www → apex also covers PDFs and media.
-    "/((?!_next/static|_next/image|_next/data).*)",
+    "/((?!_next/static|_next/data).*)",
   ],
 };
