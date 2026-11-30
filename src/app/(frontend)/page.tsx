@@ -217,12 +217,10 @@ challenges`}
                   </p>
                   <div className="home-tx-support">
                     <p className="tx-feature-support">
-                      Ketamine can reduce depressive symptoms{" "}
-                      <strong>considerably faster than conventional antidepressants</strong>.
+                      A psychiatrist reviews your symptoms, treatment history and individual needs.
                     </p>
                     <p className="tx-feature-support">
-                      It is administered through intramuscular and subcutaneous injections in a
-                      controlled clinical setting with medical supervision.
+                      Treatment recommendations are discussed with you following assessment.
                     </p>
                   </div>
                   <TextLink href="/services-psychiatric-tms-ketamine-treatment/#assessment">
@@ -263,8 +261,7 @@ challenges`}
             </h2>
             <p className="mt-4 max-w-[34rem] leading-relaxed text-[var(--nl-muted)]">
               Depression, anxiety and trauma-related symptoms can persist even after years of
-              medication and therapy. NeuroLinks provides psychiatrist-led TMS and ketamine
-              treatment and has experience supporting Veterans through the VAC authorization
+              medication and therapy. NeuroLinks provides psychiatrist-led psychiatric care and TMS and has experience supporting Veterans through the VAC authorization
               process.
             </p>
             <div className="mt-5">
@@ -362,8 +359,7 @@ challenges`}
                 The people providing care
               </h2>
               <p className="mt-4 leading-relaxed text-[var(--nl-muted)]">
-                At NeuroLinks, our psychiatrist and treatment team work together to provide TMS and
-                ketamine care, with attention to your comfort, progress and individual needs.
+                At NeuroLinks, our psychiatrist and treatment team work together to provide individualized psychiatric care and TMS, with attention to your comfort, progress and individual needs.
               </p>
               <div className="mt-5">
                 <TextLink href="/psychiatrist-tms-nanaimo/">Meet the team</TextLink>
