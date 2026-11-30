@@ -53,7 +53,7 @@ export const PUBLIC_INSIGHTS_TOPICS = INSIGHTS_TOPICS.filter((topic) => topic.sl
 export function containsRegulatedSubstanceReference(value: unknown): boolean {
   let text = JSON.stringify(value) ?? "";
   try { text = decodeURIComponent(text); } catch { /* original text remains */ }
-  text = text.replaceAll("/services-psychiatric-tms-ketamine-treatment/", "/services/");
+  text = text.replace(/\/services-psychiatric-tms-ketamine-treatment(?=\/|#|[?"\s]|$)/gi, "/services");
   return /ketamine|spravato|esketamine|\bketalar\b|\b(?:s|r)-ketamine\b|氯胺酮|kétamine|eskétamine/i.test(text.normalize("NFKC"));
 }
 
