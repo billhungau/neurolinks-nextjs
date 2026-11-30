@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { normalizeDoi } from "../../lib/doi";
-import { anyone, authenticated, authenticatedFieldAccess } from "../access";
+import { authenticated, authenticatedFieldAccess } from "../access";
 import { revalidateSupportingContent } from "../hooks/revalidateInsights";
 
 /**
@@ -21,7 +21,7 @@ export const References: CollectionConfig = {
       "Studies, reviews and official documents cited by Insights articles.",
   },
   access: {
-    read: anyone,
+    read: authenticated,
     create: authenticated,
     update: authenticated,
     delete: authenticated,
