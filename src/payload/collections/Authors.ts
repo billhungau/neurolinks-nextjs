@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { DEFAULT_AUTHOR, PATIENT_INFORMATION_WARNING } from "../../lib/insights";
-import { anyone, authenticated } from "../access";
+import { authenticated } from "../access";
 import { revalidateSupportingContent } from "../hooks/revalidateInsights";
 
 /**
@@ -20,7 +20,7 @@ export const Authors: CollectionConfig = {
       "Authors and medical reviewers. Only record roles and credentials the clinician actually holds.",
   },
   access: {
-    read: anyone,
+    read: authenticated,
     create: authenticated,
     update: authenticated,
     delete: authenticated,
