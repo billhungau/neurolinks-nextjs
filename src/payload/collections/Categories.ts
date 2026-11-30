@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { anyone, authenticated } from "../access";
+import { authenticated } from "../access";
 import { revalidateSupportingContent } from "../hooks/revalidateInsights";
 import { slugField } from "../fields/slug";
 
@@ -22,7 +22,7 @@ export const Categories: CollectionConfig = {
       "Sections such as TMS or Veterans. The category name appears above the article title.",
   },
   access: {
-    read: anyone,
+    read: authenticated,
     create: authenticated,
     update: authenticated,
     delete: authenticated,
