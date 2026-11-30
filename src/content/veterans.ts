@@ -7,7 +7,7 @@ export const VAC_MENTAL_HEALTH_BENEFITS_URL =
 export const VETERAN_TRUST = [
   "Psychiatrist-led care",
   "Experience treating Veterans",
-  "TMS, Spravato and IM ketamine",
+  "Individualized psychiatric care and TMS",
   "VAC authorization support",
 ] as const;
 
@@ -54,7 +54,7 @@ export const VETERAN_CONDITIONS_INTRO =
   "Depression, anxiety and trauma-related symptoms frequently overlap. Assessment should reflect the complete clinical picture rather than treating each symptom in isolation.";
 
 export type VeteranTreatment = {
-  key: "tms" | "ketamine";
+  key: "tms";
   eyebrow: string;
   title: string;
   body: string;
@@ -77,23 +77,10 @@ export const VETERAN_TREATMENTS = [
     linkLabel: "Learn more about TMS",
     href: "/about-tms-treatment-on-psychiatric-illness/",
   },
-  {
-    key: "ketamine",
-    eyebrow: "IM ketamine",
-    title: "Rapid-acting treatment when depression has not lifted",
-    body: "IM ketamine works through different brain pathways than conventional antidepressants. For some people with treatment-resistant depression, improvement can begin within hours or days—even after several previous treatments have not provided enough relief.",
-    points: [
-      "Can act more quickly than conventional antidepressants",
-      "May help when several treatments have not worked",
-      "Individualized treatment with psychiatrist-led monitoring",
-    ],
-    linkLabel: "Learn more about ketamine",
-    href: "/ketamine-treatment-resistant-depression-nanaimo/",
-  },
 ] as const satisfies readonly VeteranTreatment[];
 
 export const VETERAN_TREATMENT_INTRO =
-  "TMS and IM ketamine work differently from conventional antidepressant medications. They may offer another path forward for selected patients, but neither treatment is appropriate for everyone.";
+  "TMS works differently from conventional antidepressant medications. Suitability depends on individual psychiatric assessment.";
 
 export const VETERAN_PATHWAY_EYEBROW = "A clear way forward";
 export const VETERAN_PATHWAY_HEADING = "From first contact to treatment";
@@ -147,7 +134,7 @@ export const VETERAN_PATHWAY = [
   {
     index: "03",
     title: "Request preauthorization",
-    body: "If treatment is recommended, NeuroLinks prepares the clinical rationale, proposed protocol, schedule and estimated cost for Medavie Blue Cross. If Spravato is being considered, you must be taking an antidepressant when the coverage application is submitted.",
+    body: "If treatment is recommended, NeuroLinks prepares the clinical rationale, proposed protocol, schedule and estimated cost for Medavie Blue Cross.",
     icon: "authorize",
   },
   {
@@ -184,21 +171,9 @@ export const VETERAN_COVERAGE = {
       detail: "Written authorization is confirmed before treatment begins.",
       tone: "covered",
     },
-    {
-      treatment: "Spravato®",
-      status: "May be authorized with preauthorization",
-      detail: "VAC and Medavie Blue Cross review eligibility and supporting documentation.",
-      tone: "covered",
-    },
-    {
-      treatment: "IM ketamine",
-      status: "Not included in the current VAC benefit schedule",
-      detail: "NeuroLinks offers IM ketamine separately when clinically appropriate.",
-      tone: "not-covered",
-    },
   ],
   body: [
-    "Coverage is not automatic. Spravato requires written preauthorization through VAC and Medavie Blue Cross, and you must be taking an antidepressant when the application is submitted.",
+    "Coverage is not automatic. Written authorization is required when applicable.",
     "NeuroLinks can prepare the clinical rationale, proposed protocol, schedule and estimated cost when authorization is required.",
   ],
   coordinationHeading: "Already working with a clinician or case manager?",
@@ -208,19 +183,15 @@ export const VETERAN_COVERAGE = {
 
 /** Corrected coverage wording shared with the Services page. */
 export const VETERAN_COVERAGE_STATEMENT =
-  "Veterans Affairs Canada may authorize TMS or Spravato® treatment in eligible cases. NeuroLinks also provides IM ketamine, but this treatment is not included in the current VAC benefit schedule. Coverage is not automatic, and treatment begins only after written authorization has been confirmed through VAC and Medavie Blue Cross.";
+  "Veterans Affairs Canada may authorize TMS in eligible cases. Coverage is not automatic, and treatment begins only after written authorization has been confirmed through VAC and Medavie Blue Cross.";
 
 export const VETERAN_CONTACT = {
   heading: "You do not have to determine the next step alone",
-  body: "You do not need to decide whether TMS or ketamine is right for you before contacting us. Tell us what you would like help understanding, and our team can explain the assessment and authorization process.",
+  body: "You do not need to decide which treatment is right for you before contacting us. Tell us what you would like help understanding, and our team can explain the assessment and authorization process.",
   submitLabel: "Request a confidential reply",
 } as const;
 
 export const VETERAN_FAQS: FaqItem[] = [
-  {
-    q: "What is usually required for Spravato coverage?",
-    a: "To apply for VAC coverage for Spravato, you must be taking an antidepressant. The application should document multiple adequate antidepressant trials that did not provide sufficient improvement and other treatment strategies, such as antipsychotic augmentation, when clinically appropriate. NeuroLinks can review your history and prepare the supporting information for Medavie Blue Cross. Written preauthorization is required before treatment begins.",
-  },
   {
     q: "Will NeuroLinks help obtain preauthorization?",
     a: "Yes. After the psychiatric assessment, we can prepare the proposed treatment plan, clinical rationale, treatment schedule and estimated cost required for review. We can also respond if further information is requested. The authorization decision rests with VAC and Medavie Blue Cross rather than the clinic.",
@@ -231,11 +202,11 @@ export const VETERAN_FAQS: FaqItem[] = [
   },
   {
     q: "Why might NeuroLinks recommend TMS first?",
-    a: "When clinically appropriate, we often recommend considering TMS first because it is non-invasive and generally has fewer treatment-day side effects. It does not normally cause medication-related sedation or dissociation, and most people can return to their usual activities afterward. If TMS does not provide enough improvement, documenting the treatment may also strengthen the clinical rationale for a later Spravato application, although the decision remains with VAC and Medavie Blue Cross.",
+    a: "When clinically appropriate, we often recommend considering TMS first because it is non-invasive and generally has fewer treatment-day side effects. It does not normally cause medication-related sedation or dissociation, and most people can return to their usual activities afterward.",
   },
   {
     q: "How frequently will I need to travel to Nanaimo?",
-    a: "It depends on the treatment. A standard TMS course is generally delivered five days a week over several weeks, and an accelerated course given over five days may be considered for selected patients. Ketamine is typically given twice a week during the initial phase. We confirm the schedule before treatment begins so travel can be planned.",
+    a: "It depends on the treatment. A standard TMS course is generally delivered five days a week over several weeks, and an accelerated course given over five days may be considered for selected patients. We confirm the schedule before treatment begins so travel can be planned.",
   },
   {
     q: "Can my VAC case manager, therapist or physician contact NeuroLinks?",
