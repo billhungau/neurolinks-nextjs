@@ -72,7 +72,7 @@ test("landing inquiry CTAs target #inquiry and keep compact navigation", () => {
   assert.match(landingPage, /Explore treatments/);
   assert.match(landingPage, /Talk to our team/);
   assert.equal(LANDING_TREATMENTS[0].ctaLabel, "Ask about TMS");
-  assert.equal(LANDING_TREATMENTS[1].ctaLabel, "Ask about ketamine");
+  assert.equal(LANDING_TREATMENTS.length, 1);
   assert.match(landingPage, /item\.ctaLabel/);
   assert.equal(landingPage.includes("Request assessment"), false);
   assert.equal(landingPage.includes("Watch treatment videos"), false);
@@ -125,16 +125,16 @@ test("Reveal fails open when the observer cannot run", () => {
 test("landing keeps the requested headline, excerpt and three verbatim reviews", () => {
   assert.equal(
     LANDING_HEADLINE,
-    "When medication hasn’t helped enough, there will be another way forward.",
+    "Advanced Treatment for Depression When Medication Hasn’t Helped Enough",
   );
   assert.deepEqual([...LANDING_SUPPORTING_LINES], [
-    "Psychiatrist-led TMS and ketamine treatment",
-    "Care tailored to your needs.",
+    "Psychiatrist-led psychiatric care and TMS in Nanaimo",
+    "Assessment, treatment planning and monitoring tailored to your clinical history.",
   ]);
   assert.match(landingPage, /landing-hero-support/);
   assert.match(landingPage, /LANDING_SUPPORTING_LINES\.map/);
   assert.equal(LANDING_HEADLINE.includes("\n"), false);
-  assert.match(landingPage, /MEDIA\.homeHeroRetouched/);
+  assert.match(landingPage, /MEDIA\.aboutHero/);
   assert.match(landingPage, /DR_AU_PARAS\[0\]/);
   assert.equal(LANDING_REVIEWS.length, 3);
   assert.match(landingPage, /LANDING_REVIEWS/);
@@ -167,14 +167,14 @@ test("landing keeps the requested headline, excerpt and three verbatim reviews",
   assert.match(LANDING_TREATMENTS[0].points.join(" "), /generally well tolerated/i);
   assert.equal(/anesthesia/i.test(LANDING_TREATMENTS[0].points.join(" ")), false);
   assert.equal(
-    LANDING_TREATMENTS[1].benefit,
+    LANDING_TREATMENTS[0].benefit,
     "Rapid improvement begins within hours or days—considerably faster than with conventional antidepressants.",
   );
-  assert.match(LANDING_TREATMENTS[1].benefit, /hours or days/);
-  assert.match(LANDING_TREATMENTS[1].points.join(" "), /registered nurse/);
-  assert.match(LANDING_TREATMENTS[1].points.join(" "), /vital-sign monitoring/);
-  assert.match(LANDING_TREATMENTS[1].points.join(" "), /psychiatrist oversees/);
-  assert.equal(/psychotherapy/i.test(LANDING_TREATMENTS[1].points.join(" ")), false);
+  assert.match(LANDING_TREATMENTS[0].benefit, /hours or days/);
+  assert.match(LANDING_TREATMENTS[0].points.join(" "), /registered nurse/);
+  assert.match(LANDING_TREATMENTS[0].points.join(" "), /vital-sign monitoring/);
+  assert.match(LANDING_TREATMENTS[0].points.join(" "), /psychiatrist oversees/);
+  assert.equal(/psychotherapy/i.test(LANDING_TREATMENTS[0].points.join(" ")), false);
   assert.equal(
     LANDING_TREATMENTS.some((item) =>
       /intramuscular|subcutaneous/i.test(`${item.benefit} ${item.points.join(" ")}`),
@@ -182,7 +182,7 @@ test("landing keeps the requested headline, excerpt and three verbatim reviews",
     false,
   );
   const tmsWords = wordCount(`${LANDING_TREATMENTS[0].benefit} ${LANDING_TREATMENTS[0].points.join(" ")}`);
-  const ketWords = wordCount(`${LANDING_TREATMENTS[1].benefit} ${LANDING_TREATMENTS[1].points.join(" ")}`);
+  const ketWords = wordCount(`${LANDING_TREATMENTS[0].benefit} ${LANDING_TREATMENTS[0].points.join(" ")}`);
   assert.ok(tmsWords >= 30 && tmsWords <= 65, `TMS intro is ${tmsWords} words`);
   assert.ok(ketWords >= 30 && ketWords <= 65, `ketamine intro is ${ketWords} words`);
   assert.equal(LANDING_NEXT_STEPS.length, 4);
@@ -293,7 +293,7 @@ test("landing psychiatrist copy is one block beside the portrait", () => {
   assert.match(landingPage, /landing-tx-points/);
   assert.match(landingPage, /landing-tx-title/);
   assert.match(globalsCss, /\.landing-tx-points \{[\s\S]*?list-style:\s*disc/);
-  assert.match(landingPage, /TMS coil on the left and ketamine vial on the right/);
+  assert.match(landingPage, /NeuroLinks clinic reception in Nanaimo/);
   assert.match(globalsCss, /\.landing-psychiatrist \{[\s\S]*?display:\s*grid/);
   assert.match(globalsCss, /\.landing-psychiatrist \{[\s\S]*?align-items:\s*start/);
   assert.match(globalsCss, /\.landing-hero-media \{[\s\S]*?aspect-ratio:\s*1960\s*\/\s*802/);
