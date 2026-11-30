@@ -166,14 +166,7 @@ test("landing keeps the requested headline, excerpt and three verbatim reviews",
   assert.match(LANDING_TREATMENTS[0].points.join(" "), /non-invasive/i)
   assert.match(LANDING_TREATMENTS[0].points.join(" "), /generally well tolerated/i);
   assert.equal(/anesthesia/i.test(LANDING_TREATMENTS[0].points.join(" ")), false);
-  assert.equal(
-    LANDING_TREATMENTS[0].benefit,
-    "Rapid improvement begins within hours or days—considerably faster than with conventional antidepressants.",
-  );
-  assert.match(LANDING_TREATMENTS[0].benefit, /hours or days/);
-  assert.match(LANDING_TREATMENTS[0].points.join(" "), /registered nurse/);
-  assert.match(LANDING_TREATMENTS[0].points.join(" "), /vital-sign monitoring/);
-  assert.match(LANDING_TREATMENTS[0].points.join(" "), /psychiatrist oversees/);
+  assert.doesNotMatch(JSON.stringify(LANDING_TREATMENTS), /ketamine|esketamine|spravato/i);
   assert.equal(/psychotherapy/i.test(LANDING_TREATMENTS[0].points.join(" ")), false);
   assert.equal(
     LANDING_TREATMENTS.some((item) =>
@@ -182,9 +175,7 @@ test("landing keeps the requested headline, excerpt and three verbatim reviews",
     false,
   );
   const tmsWords = wordCount(`${LANDING_TREATMENTS[0].benefit} ${LANDING_TREATMENTS[0].points.join(" ")}`);
-  const ketWords = wordCount(`${LANDING_TREATMENTS[0].benefit} ${LANDING_TREATMENTS[0].points.join(" ")}`);
   assert.ok(tmsWords >= 30 && tmsWords <= 65, `TMS intro is ${tmsWords} words`);
-  assert.ok(ketWords >= 30 && ketWords <= 65, `ketamine intro is ${ketWords} words`);
   assert.equal(LANDING_NEXT_STEPS.length, 4);
   assert.equal(
     LANDING_NEXT_STEPS[1].body,
