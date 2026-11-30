@@ -6,7 +6,7 @@ import {
   INSIGHTS_SUPPORTING,
   MEDICAL_AUTHORSHIP_STATEMENT,
 } from "../../lib/insights";
-import { anyone, authenticated } from "../access";
+import { authenticated } from "../access";
 import { revalidateInsightsSettings } from "../hooks/revalidateInsights";
 
 /**
@@ -20,7 +20,7 @@ export const InsightsSettings: GlobalConfig = {
     description: "Wording on the Insights index page.",
   },
   access: {
-    read: anyone,
+    read: authenticated,
     update: authenticated,
     readVersions: authenticated,
   },
