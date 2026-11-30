@@ -9,7 +9,7 @@ import { LandingHeader } from "@/components/LandingHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TextLink } from "@/components/TextLink";
 import { DR_AU_PARAS } from "@/content/about-bios";
-import { LANDING_FAQS } from "@/content/faqs";
+import { TMS_FAQS } from "@/content/faqs";
 import {
   LANDING_CLOSE_TEXT,
   LANDING_COVERAGE,
@@ -30,15 +30,15 @@ import {
 } from "@/content/landing";
 import { ADVERTISING_LANDING_SOURCE } from "@/lib/contact-form";
 import { IMG_SIZES } from "@/lib/image-sizes";
-import { HOME_HERO_ASSET, LANDING_VIDEO_POSTERS, LANDING_YOUTUBE, MEDIA } from "@/lib/media";
+import { LANDING_VIDEO_POSTERS, LANDING_YOUTUBE, MEDIA } from "@/lib/media";
 import { adsLandingRobots, PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import "./landing-refinements.css";
 
 export const metadata = pageMetadata({
-  title: "Psychiatry Clinic in Nanaimo, BC | TMS & Ketamine | NeuroLinks",
+  title: "Psychiatry Clinic in Nanaimo, BC | Psychiatry & TMS | NeuroLinks",
   description:
-    "NeuroLinks is a psychiatrist-led psychiatry clinic in Nanaimo offering evidence-based care, including TMS and ketamine therapy, for treatment-resistant depression and related conditions.",
+    "NeuroLinks is a psychiatrist-led psychiatry clinic in Nanaimo offering evidence-based care, including psychiatric assessment and TMS, for treatment-resistant depression and related conditions.",
   path: "/neurolinks-psychiatry-nanaimo-bc/",
   image: PAGE_OG_IMAGES.landing,
   robots: adsLandingRobots,
@@ -50,14 +50,9 @@ const TREATMENT_VIDEOS = {
     poster: LANDING_VIDEO_POSTERS.tms.local,
     title: "Transcranial Magnetic Stimulation Treatment: Illuminating the Journey Through Mental Darkness",
   },
-  ketamine: {
-    id: LANDING_YOUTUBE.ketamine,
-    poster: LANDING_VIDEO_POSTERS.ketamine.local,
-    title: "Ketamine's Path to Healing Treatment-Resistant Mental Illness",
-  },
 } as const;
 
-const HERO_ALT = "TMS coil on the left and ketamine vial on the right at NeuroLinks";
+const HERO_ALT = "NeuroLinks clinic reception in Nanaimo";
 
 type CoverageIconName = (typeof LANDING_COVERAGE)[number]["icon"];
 
@@ -105,9 +100,9 @@ function LandingHeroPhoto() {
     alt: HERO_ALT,
     sizes: IMG_SIZES.fullBleed,
     priority: true,
-    src: MEDIA.homeHeroRetouched,
-    width: HOME_HERO_ASSET.width,
-    height: HOME_HERO_ASSET.height,
+    src: MEDIA.aboutHero,
+    width: 1920,
+    height: 1281,
   });
   return (
     // getImageProps supplies a next/image-optimized srcSet; the hero needs a
@@ -123,7 +118,7 @@ export default function LandingPage() {
       <div id="top" className="landing-top-anchor" />
       <LandingHeader />
       <main id="main-content" className="landing-reference-page flex-1" tabIndex={-1}>
-        <FaqJsonLd items={LANDING_FAQS} />
+        <FaqJsonLd items={TMS_FAQS} />
 
         <section id="landing-hero" className="landing-hero" aria-labelledby="landing-hero-heading">
           <div className="landing-hero-media">
@@ -143,7 +138,7 @@ export default function LandingPage() {
                   Discuss your treatment options
                 </ButtonLink>
                 <ButtonLink href="#treatment" variant="on-dark" className="landing-hero-secondary">
-                  Explore TMS &amp; ketamine
+                  Explore TMS
                 </ButtonLink>
               </div>
             </div>
@@ -343,7 +338,7 @@ export default function LandingPage() {
               Frequently Asked Questions
             </h2>
             <div className="landing-faq mt-6">
-              <FaqAccordion items={LANDING_FAQS} />
+              <FaqAccordion items={TMS_FAQS} />
             </div>
             <div className="landing-close">
               <p>{LANDING_CLOSE_TEXT}</p>

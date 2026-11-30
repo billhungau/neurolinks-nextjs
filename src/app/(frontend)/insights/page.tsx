@@ -22,7 +22,7 @@ export default async function InsightsIndexPage({ searchParams }: { searchParams
   if (!preview && !(await shouldExposeInsightsPublicly())) notFound();
 
   const { topic: topicParam } = await searchParams;
-  const topic = isInsightsTopicSlug(topicParam ?? "") ? topicParam : null;
+  const topic = isInsightsTopicSlug(topicParam ?? "") && topicParam !== "ketamine-and-spravato" ? topicParam : null;
   const [settings, articles] = await Promise.all([getInsightsSettings(), getPublicArticleCards(topic)]);
   const { lead, remaining } = selectInsightsLead(articles, topic);
 

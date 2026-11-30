@@ -4,14 +4,13 @@ import { PAGE_MANIFEST, SITEMAP_ROUTES } from "../content/manifest.ts";
 import { productionUrl } from "./site.ts";
 
 const REQUIRED_TITLES: Record<string, string> = {
-  "/": "TMS & Ketamine Therapy in Nanaimo, BC | NeuroLinks",
+  "/": "Psychiatry & TMS in Nanaimo, BC | NeuroLinks",
   "/about-tms-treatment-on-psychiatric-illness/": "TMS Therapy in Nanaimo, Vancouver Island | NeuroLinks",
-  "/ketamine-treatment-resistant-depression-nanaimo/": "Ketamine Therapy in Nanaimo, BC | NeuroLinks",
   "/services-psychiatric-tms-ketamine-treatment/": "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
-  "/veterans/": "TMS & Ketamine Treatment for Veterans in BC | NeuroLinks",
+  "/veterans/": "Psychiatric Care & TMS for Veterans in BC | NeuroLinks",
   "/psychiatrist-tms-nanaimo/": "Dr. Chi Hung Au & Our Team | NeuroLinks Nanaimo",
-  "/physician-referral/": "Refer a Patient for TMS or Ketamine | NeuroLinks",
-  "/contact/": "Contact NeuroLinks | Nanaimo TMS & Ketamine Clinic",
+  "/physician-referral/": "Refer a Patient for Psychiatric Assessment or TMS | NeuroLinks",
+  "/contact/": "Contact NeuroLinks | Nanaimo Psychiatry & TMS Clinic",
 };
 
 test("main English pages have unique titles without a leftover template suffix", () => {
@@ -27,17 +26,13 @@ test("main English pages have unique titles without a leftover template suffix",
 test("descriptions are unique and the ketamine title no longer has a missing space", () => {
   const descriptions = PAGE_MANIFEST.map((page) => page.seoDescription);
   assert.equal(new Set(descriptions).size, descriptions.length);
-  const ketamine = PAGE_MANIFEST.find(
-    (page) => page.route === "/ketamine-treatment-resistant-depression-nanaimo/",
-  );
-  assert.equal(ketamine?.seoTitle.includes("&Anxiety"), false);
+  assert.equal(PAGE_MANIFEST.some((page) => String(page.route) === "/ketamine-treatment-resistant-depression-nanaimo/"), false);
 });
 
-test("sitemap routes are the eight indexable English pages only", () => {
+test("sitemap excludes the withdrawn promotional page", () => {
   assert.deepEqual([...SITEMAP_ROUTES], [
     "/",
     "/about-tms-treatment-on-psychiatric-illness/",
-    "/ketamine-treatment-resistant-depression-nanaimo/",
     "/services-psychiatric-tms-ketamine-treatment/",
     "/veterans/",
     "/psychiatrist-tms-nanaimo/",
@@ -50,11 +45,11 @@ test("sitemap routes are the eight indexable English pages only", () => {
   assert.equal(veterans?.inSitemap, true);
   assert.equal(
     veterans?.seoTitle,
-    "TMS & Ketamine Treatment for Veterans in BC | NeuroLinks",
+    "Psychiatric Care & TMS for Veterans in BC | NeuroLinks",
   );
   assert.equal(
     veterans?.seoDescription,
-    "Psychiatrist-led assessment, TMS and ketamine treatment for Veterans in BC, with support navigating VAC and Medavie Blue Cross preauthorization.",
+    "Psychiatrist-led assessment, TMS treatment for Veterans in BC, with support navigating VAC and Medavie Blue Cross preauthorization.",
   );
   assert.equal(productionUrl("/veterans/"), "https://neurolinks.ca/veterans/");
 });

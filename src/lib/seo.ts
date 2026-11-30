@@ -43,10 +43,10 @@ export const DEFAULT_OG_IMAGE: SeoImage = {
 
 export const PAGE_OG_IMAGES = {
   home: {
-    path: "/media/og/home.jpg",
+    path: "/media/og/tms.jpg",
     width: 1200,
     height: 630,
-    alt: "TMS coil and ketamine vial at NeuroLinks in Nanaimo",
+    alt: "TMS treatment room at NeuroLinks in Nanaimo",
   },
   tms: {
     path: "/media/og/tms.jpg",

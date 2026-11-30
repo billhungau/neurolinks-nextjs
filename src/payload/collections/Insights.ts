@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { INSIGHTS_TOPICS, PATIENT_INFORMATION_WARNING } from "../../lib/insights";
-import { authenticated, publishedOrAuthenticated } from "../access";
+import { authenticated } from "../access";
 import { slugField } from "../fields/slug";
 import { insightsBodyEditor } from "../lexical";
 import { cleanupAISourcesAfterDelete, clearAISourceSessionBeforePublish } from "../hooks/cleanupAISourceDocuments";
@@ -24,7 +24,7 @@ export const Insights: CollectionConfig = {
     preview: previewUrl,
   },
   access: {
-    read: publishedOrAuthenticated,
+    read: authenticated,
     create: authenticated,
     update: authenticated,
     delete: authenticated,

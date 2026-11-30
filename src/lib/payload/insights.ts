@@ -12,6 +12,7 @@ import {
   isPublishedArticle,
   insightsArticlePath,
   resolveInsightCanonical,
+  containsRegulatedSubstanceReference,
 } from "../insights.ts";
 import { getPayloadClient, isCmsConfigured, safeCmsRead } from "./client.ts";
 import { productionUrl } from "../site.ts";
@@ -26,7 +27,7 @@ import type {
  * Server-side data access for the public Insights section.
  *
  * Every public query is constrained to published documents in the database
- * query itself — never filtered afterwards — and cached under a single tag so
+ * and additionally screened before publication, then cached under a single tag so
  * publishing in Payload refreshes the site without a redeploy.
  */
 
@@ -38,6 +39,25 @@ const PUBLISHED: Where = {
 const PUBLIC_SORT = ["sortOrder", "-publishedAt"];
 
 const cacheOptions = { revalidate: 3600, tags: [INSIGHTS_CACHE_TAG] };
+
+/** Interim conservative screening: retain unrelated published articles; hold
+ * any drug-specific content for manual review. This is not legal clearance. */
+function publicSafeDoc(doc: InsightsDoc): InsightsDoc | null {
+  // Related cards are evaluated separately; one withheld recommendation should
+  // not suppress otherwise unrelated editorial content.
+  const { relatedArticles, ...article } = doc;
+  if (containsRegulatedSubstanceReference(article)) return null;
+  return {
+    ...article,
+    relatedArticles: (relatedArticles ?? []).filter(
+      (related) => typeof related === "object" && related !== null &&
+        !containsRegulatedSubstanceReference(related),
+    ),
+  };
+}
+function publicSafeDocs(docs: InsightsDoc[]): InsightsDoc[] {
+  return docs.map(publicSafeDoc).filter((doc): doc is InsightsDoc => doc !== null);
+}
 
 /** Let configured CMS failures escape the cache rather than cache an empty result. */
 async function readPublished<T>(read: (payload: Awaited<ReturnType<typeof getPayloadClient>>) => Promise<T>, fallback: T): Promise<T> {
@@ -66,12 +86,12 @@ async function queryPublished(
         where: where ? { and: [PUBLISHED, where] } : PUBLISHED,
         sort: PUBLIC_SORT,
         limit,
-        depth: 1,
+        depth: 2,
         draft: false,
         overrideAccess: true,
         pagination: false,
       });
-      return mapArticleCards(result.docs as unknown as InsightsDoc[]);
+      return mapArticleCards(publicSafeDocs(result.docs as unknown as InsightsDoc[]));
     },
     [],
   );
@@ -79,19 +99,19 @@ async function queryPublished(
 
 const cachedPublishedArticles = unstable_cache(
   async () => queryPublished(),
-  ["insights", "published"],
+  ["insights", "published-compliance-v1"],
   cacheOptions,
 );
 
 const cachedFeaturedArticles = unstable_cache(
   async () => queryPublished({ featured: { equals: true } }),
-  ["insights", "featured"],
+  ["insights", "featured-compliance-v1"],
   cacheOptions,
 );
 
 const cachedArticlesByTopic = unstable_cache(
   async (topic: string) => queryPublished({ topics: { contains: topic } }),
-  ["insights", "by-topic"],
+  ["insights", "by-topic-compliance-v1"],
   cacheOptions,
 );
 
@@ -100,11 +120,11 @@ const cachedIndexableSlugs = unstable_cache(
     const articles = await queryPublished({ indexable: { not_equals: false } });
     return articles.map((article) => article.slug);
   },
-  ["insights", "indexable-slugs"],
+  ["insights", "indexable-slugs-compliance-v1"],
   cacheOptions,
 );
 
-/** Fetch the complete published sitemap inventory without loading article bodies. */
+/** Fetch the complete published sitemap inventory, including content for interim screening. */
 const cachedSitemapInventory = unstable_cache(
   async () => readPublished(async (payload) => {
     const entries: { url: string; lastModified?: string }[] = [];
@@ -118,12 +138,11 @@ const cachedSitemapInventory = unstable_cache(
         sort: "id",
         page,
         limit: 100,
-        depth: 0,
+        depth: 2,
         draft: false,
         overrideAccess: true,
-        select: { slug: true, publishedAt: true, lastReviewedAt: true, canonicalUrl: true, indexable: true },
       });
-      for (const doc of result.docs) {
+      for (const doc of publicSafeDocs(result.docs as unknown as InsightsDoc[])) {
         if (!doc.slug) continue;
         hasPublished = true;
         if (doc.indexable === false) continue;
@@ -141,7 +160,7 @@ const cachedSitemapInventory = unstable_cache(
     }
     return { hasPublished, entries };
   }, { hasPublished: false, entries: [] }),
-  ["insights", "sitemap-inventory-v1"],
+  ["insights", "sitemap-inventory-compliance-v1"],
   cacheOptions,
 );
 
@@ -156,19 +175,19 @@ const cachedTreatmentArticles = unstable_cache(
       collection: "insights",
       where: { and: [PUBLISHED, { slug: { in: slugs } }] },
       limit: slugs.length,
-      depth: 1,
+      depth: 2,
       draft: false,
       overrideAccess: true,
       pagination: false,
     });
-    const docs = (result.docs as unknown as InsightsDoc[]).filter((doc) =>
+    const docs = publicSafeDocs(result.docs as unknown as InsightsDoc[]).filter((doc) =>
       doc.slug && doc.indexable !== false &&
       resolveInsightCanonical(insightsArticlePath(doc.slug), doc.canonicalUrl) === productionUrl(insightsArticlePath(doc.slug)),
     );
     const cards = mapArticleCards(docs);
     return slugs.flatMap((slug) => cards.filter((card) => card.slug === slug));
   }, []),
-  ["insights", "treatment-links-v1"],
+  ["insights", "treatment-links-compliance-v1"],
   cacheOptions,
 );
 
@@ -191,11 +210,12 @@ const cachedArticleBySlug = unstable_cache(
           pagination: false,
         });
         const doc = result.docs[0] as unknown as InsightsDoc | undefined;
-        return doc ? mapArticle(doc) : null;
+        const safe = doc ? publicSafeDoc(doc) : null;
+        return safe ? mapArticle(safe) : null;
       },
       null,
     ),
-  ["insights", "article"],
+  ["insights", "article-compliance-v1"],
   cacheOptions,
 );
 
@@ -228,12 +248,13 @@ export async function isDraftPreview(): Promise<boolean> {
 
 export async function getInsightsSettings(): Promise<InsightsSettings> {
   const settings = await cachedSettings();
+  const safeText = (value?: string | null) => value && !containsRegulatedSubstanceReference(value) ? value.trim() : "";
   return {
-    introHeading: settings?.introHeading?.trim() || INSIGHTS_HEADING,
-    introBody: settings?.introBody?.trim() || INSIGHTS_SUPPORTING,
-    medicalAuthorship: settings?.medicalAuthorship?.trim() || MEDICAL_AUTHORSHIP_STATEMENT,
-    contactHeading: settings?.contactHeading?.trim() || INSIGHTS_CONTACT_HEADING,
-    contactBody: settings?.contactBody?.trim() || INSIGHTS_CONTACT_BODY,
+    introHeading: safeText(settings?.introHeading) || INSIGHTS_HEADING,
+    introBody: safeText(settings?.introBody) || INSIGHTS_SUPPORTING,
+    medicalAuthorship: safeText(settings?.medicalAuthorship) || MEDICAL_AUTHORSHIP_STATEMENT,
+    contactHeading: safeText(settings?.contactHeading) || INSIGHTS_CONTACT_HEADING,
+    contactBody: safeText(settings?.contactBody) || INSIGHTS_CONTACT_BODY,
   };
 }
 
@@ -299,15 +320,16 @@ export async function getRelatedArticles(
   article: Pick<InsightsArticle, "id" | "slug" | "topics" | "relatedArticles">,
   limit = 3,
 ): Promise<InsightsArticleCard[]> {
+  const candidates = await getPublishedArticles();
+  const available = new Set(candidates.map((candidate) => candidate.slug));
   const picked = (article.relatedArticles ?? []).filter(
-    (related) => related.slug !== article.slug,
+    (related) => related.slug !== article.slug && available.has(related.slug),
   );
   if (picked.length >= limit) return picked.slice(0, limit);
 
   const topics = article.topics ?? [];
   if (!topics.length) return picked;
 
-  const candidates = await getPublishedArticles();
   const seen = new Set([article.slug, ...picked.map((related) => related.slug)]);
   const byTopic = candidates.filter((candidate) => {
     if (seen.has(candidate.slug)) return false;

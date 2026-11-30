@@ -55,7 +55,6 @@ test("main navigation places Veterans between Services and About", () => {
   assert.deepEqual(labels, [
     "Home",
     "TMS",
-    "Ketamine",
     "Services",
     "Veterans",
     "About",

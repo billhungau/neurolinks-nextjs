@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { INSIGHTS_TOPICS, topicFilterHref } from "@/lib/insights";
+import { PUBLIC_INSIGHTS_TOPICS, topicFilterHref } from "@/lib/insights";
 
 export function TopicFilters({ active }: { active?: string | null }) {
   return (
@@ -7,7 +7,7 @@ export function TopicFilters({ active }: { active?: string | null }) {
       <Link href="/insights/" aria-current={!active ? "page" : undefined} className={!active ? "is-active" : undefined}>
         All topics
       </Link>
-      {INSIGHTS_TOPICS.map((topic) => {
+      {PUBLIC_INSIGHTS_TOPICS.map((topic) => {
         const current = active === topic.slug;
         return (
           <Link

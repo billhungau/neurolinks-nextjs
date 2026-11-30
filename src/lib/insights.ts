@@ -8,7 +8,7 @@ export const INSIGHTS_EYEBROW = "NeuroLinks Insights";
 export const INSIGHTS_HEADING =
   "Evidence, treatment and practical guidance from a specialist neuropsychiatric clinic.";
 export const INSIGHTS_SUPPORTING =
-  "Clear, evidence-informed guidance on TMS, ketamine, treatment-resistant depression and navigating specialist mental healthcare.";
+  "Clear, evidence-informed guidance on TMS, treatment-resistant depression and navigating specialist mental healthcare.";
 
 export const PATIENT_INFORMATION_WARNING =
   "Do not enter identifiable patient information into article content, images, captions or editorial notes.";
@@ -43,6 +43,19 @@ export const INSIGHTS_TOPICS = [
   { slug: "depression", title: "Depression" },
   { slug: "ptsd-and-anxiety", title: "PTSD and anxiety" },
 ] as const;
+
+/** Keep existing taxonomy for CMS compatibility, but omit the held topic on public pages. */
+export const PUBLIC_INSIGHTS_TOPICS = INSIGHTS_TOPICS.filter((topic) => topic.slug !== "ketamine-and-spravato");
+
+/** Interim screen of editorial text, metadata, URLs, and populated relations.
+ * The existing generic Services URL is exempted because it is only a legacy
+ * route name; the page itself no longer promotes a controlled substance. */
+export function containsRegulatedSubstanceReference(value: unknown): boolean {
+  let text = JSON.stringify(value) ?? "";
+  try { text = decodeURIComponent(text); } catch { /* original text remains */ }
+  text = text.replace(/\/services-psychiatric-tms-ketamine-treatment(?=\/|#|[?"\s]|$)/gi, "/services");
+  return /ketamine|spravato|esketamine|\bketalar\b|\b(?:s|r)-ketamine\b|氯胺酮|kétamine|eskétamine/i.test(text.normalize("NFKC"));
+}
 
 export type InsightsTopicSlug = (typeof INSIGHTS_TOPICS)[number]["slug"];
 
@@ -151,7 +164,7 @@ export function defaultCtaHref(
     return "/veterans/#veterans-contact";
   }
   if (topics?.includes("ketamine-and-spravato")) {
-    return "/ketamine-treatment-resistant-depression-nanaimo/";
+    return "/contact/";
   }
   if (topics?.includes("tms")) return "/contact/";
   if (topics?.includes("treatment-resistant-depression")) {

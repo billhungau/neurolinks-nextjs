@@ -19,7 +19,7 @@ import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Dr. Chi Hung Au & Our Team | NeuroLinks Nanaimo",
   description:
-    "Meet Dr. Chi Hung Au and the NeuroLinks team in Nanaimo. Learn about our psychiatrist-led TMS and ketamine treatment and individualized approach to care.",
+    "Meet Dr. Chi Hung Au and the NeuroLinks team in Nanaimo. Learn about our psychiatrist-led psychiatric care and TMS and individualized approach to care.",
   path: "/psychiatrist-tms-nanaimo/",
   image: PAGE_OG_IMAGES.about,
 });
@@ -139,8 +139,7 @@ export default function AboutUsPage() {
                   <p key={para}>{para}</p>
                 ))}
                 <p>
-                  Learn more about our <Link href="/about-tms-treatment-on-psychiatric-illness/">TMS treatment</Link> and{" "}
-                  <Link href="/ketamine-treatment-resistant-depression-nanaimo/">ketamine treatment</Link>.
+                  Learn more about our <Link href="/about-tms-treatment-on-psychiatric-illness/">TMS treatment</Link>.
                 </p>
               </div>
             </div>
@@ -254,8 +253,7 @@ export default function AboutUsPage() {
           <Reveal>
             <h2 className="tms-h2">Meet a team committed to individualized care</h2>
             <p className="tms-lede tms-lede-on-dark mt-4">
-              Contact NeuroLinks to learn more about psychiatric assessment, TMS and ketamine
-              treatment.
+              Contact NeuroLinks to learn more about psychiatric assessment and TMS treatment.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/contact/" variant="accent">

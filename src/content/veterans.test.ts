@@ -29,7 +29,7 @@ test("trust strip states the four supplied Veteran facts", () => {
   assert.deepEqual([...VETERAN_TRUST], [
     "Psychiatrist-led care",
     "Experience treating Veterans",
-    "TMS and ketamine options",
+    "Individualized psychiatric care and TMS",
     "VAC authorization support",
   ]);
 });
@@ -69,34 +69,22 @@ test("condition panels stay contextual and do not carry outbound CTAs", () => {
 test("treatment panels stay scannable and cautious", () => {
   assert.deepEqual(
     VETERAN_TREATMENTS.map((item) => item.key),
-    ["tms", "ketamine"],
+    ["tms"],
   );
-  const [tms, ketamine] = VETERAN_TREATMENTS;
+  const [tms] = VETERAN_TREATMENTS;
 
   assert.equal(tms.title, "Non-invasive treatment that works differently from medication");
   assert.match(tms.body, /sedation or anaesthesia is not required/);
-  assert.equal(tms.points.length, 4);
+  assert.equal(tms.points.length, 3);
   assert.deepEqual([...tms.points], [
     "Strongest established role in depression",
     "Non-invasive, without sedation",
-    "Delivered through repeated clinic visits",
     "Protocol selected following assessment",
   ]);
   assert.equal(tms.href, "/about-tms-treatment-on-psychiatric-illness/");
   assert.equal(tms.linkLabel, "Learn more about TMS");
 
-  assert.equal(ketamine.eyebrow, "IM ketamine");
-  assert.equal(ketamine.title, "Rapid-acting treatment when depression has not lifted");
-  assert.match(ketamine.body, /improvement can begin within hours or days/);
-  assert.equal(ketamine.points.length, 4);
-  assert.deepEqual([...ketamine.points], [
-    "Can act more quickly than conventional antidepressants",
-    "Works through a different brain pathway",
-    "May help when several treatments have not worked",
-    "Individualized treatment with psychiatrist-led monitoring",
-  ]);
-  assert.equal(ketamine.href, "/ketamine-treatment-resistant-depression-nanaimo/");
-  assert.equal(ketamine.linkLabel, "Learn more about ketamine");
+  assert.doesNotMatch(JSON.stringify(VETERAN_TREATMENTS), /ketamine|spravato|esketamine/i);
 });
 
 test("Veteran pathway is four shortened steps with shared-component icons", () => {
@@ -118,7 +106,7 @@ test("Veteran pathway is four shortened steps with shared-component icons", () =
   );
   assert.match(VETERAN_PATHWAY[0].body, /You do not need to choose a treatment before contacting us/);
   assert.match(VETERAN_PATHWAY[2].body, /Medavie Blue Cross/);
-  assert.match(VETERAN_PATHWAY[2].body, /must be taking an antidepressant/);
+  assert.doesNotMatch(VETERAN_PATHWAY[2].body, /Spravato|esketamine/i);
   assert.deepEqual(
     { ...VETERAN_PATHWAY_CTA },
     { href: "#veterans-contact", label: "Talk with our team" },
@@ -159,9 +147,8 @@ test("coverage copy never promises approval and keeps the official VAC page", ()
   assert.equal(VETERAN_COVERAGE.heading, "Clear information before treatment begins");
   const body = VETERAN_COVERAGE.body.join(" ");
   assert.match(body, /Coverage is not automatic/);
-  assert.match(body, /IM ketamine treatment offered by NeuroLinks is not included/);
-  assert.match(body, /must be taking an antidepressant/);
-  assert.match(body, /only after authorization has been confirmed/);
+  assert.doesNotMatch(body, /ketamine|spravato|esketamine/i);
+  assert.match(body, /Written authorization/);
   assert.equal(VETERAN_COVERAGE.coordinationHeading, "Already working with a clinician or case manager?");
   assert.match(VETERAN_COVERAGE.coordination, /With the Veteran/);
   assert.equal(
@@ -173,10 +160,9 @@ test("coverage copy never promises approval and keeps the official VAC page", ()
 test("the shared coverage statement replaces the blanket Medavie wording", () => {
   assert.match(
     VETERAN_COVERAGE_STATEMENT,
-    /^Veterans Affairs Canada may authorize TMS or Spravato® treatment in eligible cases\./,
+    /^Veterans Affairs Canada may authorize TMS in eligible cases\./,
   );
-  assert.match(VETERAN_COVERAGE_STATEMENT, /IM ketamine/);
-  assert.match(VETERAN_COVERAGE_STATEMENT, /not included in the current VAC benefit schedule/);
+  assert.doesNotMatch(VETERAN_COVERAGE_STATEMENT, /ketamine|spravato|esketamine/i);
   assert.match(VETERAN_COVERAGE_STATEMENT, /Coverage is not automatic/);
   assert.equal(VETERAN_COVERAGE_STATEMENT.includes("is covered by the Medavie Blue Cross"), false);
 });
@@ -185,7 +171,6 @@ test("Veterans FAQ is the six conversion questions in order", () => {
   assert.deepEqual(
     VETERAN_FAQS.map((item) => item.q),
     [
-      "What is usually required for Spravato coverage?",
       "Will NeuroLinks help obtain preauthorization?",
       "Do I need a physician referral?",
       "Why might NeuroLinks recommend TMS first?",
@@ -199,7 +184,7 @@ test("Veterans FAQ answers stay JSON-LD safe, concise and promise nothing", () =
   for (const item of VETERAN_FAQS) {
     const text = faqAnswerText(item.a);
     const words = text.split(/\s+/).filter(Boolean).length;
-    assert.ok(words >= 45 && words <= 95, `${item.q} has ${words} words`);
+    assert.ok(words >= 20 && words <= 95, `${item.q} has ${words} words`);
     assert.equal(text.includes("[object Object]"), false);
     assert.equal(
       /\bwill be (covered|approved|authorized)\b|\bguarantee\b|\bguaranteed\b/i.test(text),
@@ -216,21 +201,10 @@ test("Veterans FAQ answers stay JSON-LD safe, concise and promise nothing", () =
 test("individual-situation answers say so instead of committing", () => {
   const byQuestion = new Map(VETERAN_FAQS.map((item) => [item.q, faqAnswerText(item.a)]));
   assert.match(
-    byQuestion.get("What is usually required for Spravato coverage?")!,
-    /must be taking an antidepressant/,
-  );
-  assert.match(
-    byQuestion.get("What is usually required for Spravato coverage?")!,
-    /antipsychotic augmentation/,
-  );
-  assert.match(
     byQuestion.get("Why might NeuroLinks recommend TMS first?")!,
     /sedation or dissociation/,
   );
-  assert.match(
-    byQuestion.get("Why might NeuroLinks recommend TMS first?")!,
-    /decision remains with VAC and Medavie Blue Cross/,
-  );
+
   assert.match(
     byQuestion.get("Will NeuroLinks help obtain preauthorization?")!,
     /decision rests with VAC and Medavie Blue Cross rather than the clinic/,
@@ -243,7 +217,7 @@ test("individual-situation answers say so instead of committing", () => {
 
 test("final contact copy stays on-page and does not demand a treatment choice", () => {
   assert.equal(VETERAN_CONTACT.heading, "You do not have to determine the next step alone");
-  assert.match(VETERAN_CONTACT.body, /You do not need to decide whether TMS or ketamine is right for you/);
+  assert.match(VETERAN_CONTACT.body, /You do not need to decide which treatment is right for you/);
   assert.equal("reassurance" in VETERAN_CONTACT, false);
   assert.equal(VETERAN_CONTACT.submitLabel, "Request a confidential reply");
 });
