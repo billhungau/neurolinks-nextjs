@@ -2,8 +2,6 @@
 
 import { useState, type FormEvent, type ReactNode } from "react";
 import { PhysicianReferralForm } from "@/components/forms/PhysicianReferralForm";
-import { REFERRAL_PDF_URL } from "@/lib/referral-form";
-import { SITE } from "@/lib/site";
 
 type ReferralSnapshot = {
   patientFirstName: string;
@@ -126,11 +124,7 @@ export function PhysicianReferralExperience() {
     <div className="physician-referral-experience" onSubmitCapture={handleSubmitCapture}>
       <div className="referral-entry">
         <p className="ref-instruction">
-          Please fill out the online referral form below. Alternatively, you may download the{" "}
-          <a href={REFERRAL_PDF_URL} rel="noopener noreferrer" target="_blank">
-            PDF referral form
-          </a>{" "}
-          and fax it to <a href={SITE.faxHref}>{SITE.fax}</a>.
+          Please fill out the online referral form below. Contact the clinic if you need assistance with a referral.
         </p>
 
         <div className="ref-form-frame">
@@ -210,9 +204,6 @@ export function PhysicianReferralExperience() {
             </SummaryRow>
             <SummaryRow label="Potential contraindications to TMS treatment">
               <DisplayList values={snapshot.tmsContraindications} />
-            </SummaryRow>
-            <SummaryRow label="Potential contraindications to ketamine therapy">
-              <DisplayList values={snapshot.ketamineContraindications} />
             </SummaryRow>
             <SummaryRow label="Other important information">
               <DisplayValue value={snapshot.otherInformation} />
