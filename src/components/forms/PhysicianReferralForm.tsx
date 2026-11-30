@@ -12,10 +12,8 @@ import {
   DIAGNOSES,
   EMPTY_REFERRAL_FIELDS,
   HONEYPOT_FIELD,
-  KETAMINE_CONTRAINDICATIONS,
   JOTFORM_PHONE_MASK_HINT,
   REFERRAL_LIMITS,
-  REFERRAL_PDF_URL,
   REFERRAL_SUCCESS_MESSAGE,
   TMS_CONTRAINDICATIONS,
   TREATMENTS,
@@ -201,11 +199,7 @@ export function PhysicianReferralForm() {
 
       {status === "error" ? (
         <p className="ref-form-error-banner" role="alert" aria-live="assertive">
-          The referral could not be submitted. Please try again or use the{" "}
-          <a href={REFERRAL_PDF_URL} rel="noopener noreferrer" target="_blank">
-            PDF referral form
-          </a>{" "}
-          and fax it to <a href={SITE.faxHref}>{SITE.fax}</a>.
+          The referral could not be submitted. Please try again or contact the clinic at <a href={SITE.phoneHref}>{SITE.phone}</a>.
         </p>
       ) : null}
 
@@ -402,7 +396,7 @@ export function PhysicianReferralForm() {
             error={errors.treatments}
             errorId="referral-treatments-error"
             name="treatments"
-            options={TREATMENTS}
+            options={TREATMENTS.filter((option) => option !== "Ketamine Therapy")}
             selected={values.treatments}
             disabled={submitting}
             firstInputRef={treatmentsRef}
@@ -416,15 +410,6 @@ export function PhysicianReferralForm() {
             selected={values.tmsContraindications}
             disabled={submitting}
             onToggle={(value, checked) => toggleGroup("tmsContraindications", value, checked)}
-          />
-          <CheckGroup
-            legend="Potential contraindications to ketamine therapy"
-            hint="Screening prompt only. Selecting an item does not determine eligibility."
-            name="ketamineContraindications"
-            options={KETAMINE_CONTRAINDICATIONS}
-            selected={values.ketamineContraindications}
-            disabled={submitting}
-            onToggle={(value, checked) => toggleGroup("ketamineContraindications", value, checked)}
           />
           <TextField
             id="referral-otherInformation"
