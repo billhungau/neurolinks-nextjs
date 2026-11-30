@@ -63,7 +63,8 @@ export const WORDS_PER_MINUTE = 220;
  * The Payload admin remains independent of this public-site switch.
  */
 export function isInsightsPublicEnabled() {
-  return process.env.NEXT_PUBLIC_INSIGHTS_ENABLED !== "false";
+  // Public Insights suspended pending regulatory review.
+  return false;
 }
 
 export function isInsightsPath(pathname: string) {
