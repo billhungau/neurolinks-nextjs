@@ -2,7 +2,7 @@
 
 export const STORY_PARAS = [
   "NeuroLinks was founded in Nanaimo by psychiatrist Dr. Chi Hung Au to expand access to treatment for people whose mental health conditions have not improved enough with conventional care.",
-  "We believe in patient autonomy and tailor assessment and treatment planning to each person's needs. Our clinic provides psychiatrist-led TMS and ketamine treatment for appropriately selected patients.",
+  "We believe in patient autonomy and tailor assessment and treatment planning to each person's needs. Our clinic provides psychiatrist-led assessment and TMS treatment for appropriately selected patients.",
 ] as const;
 
 export const DR_AU_PARAS = [
@@ -21,4 +21,4 @@ export const HANNAH_BIO =
   "Hannah completed her Bachelor of Arts Majoring in Psychology and her Addiction Studies Certificate in 2022. She is passionate about pursuing a career in Clinical Counselling and aims to create an environment for patients that is safe, authentic, non-judgmental, and empathetic. In her free time, Hannah actively practices yoga and meditation, enjoys spending time in nature, and is a music enthusiast.";
 
 export const LAURALEE_BIO =
-  "Laura-Lee is a Registered Nurse with a Bachelor of Science in Nursing from Dalhousie University. With 14 years of experience, she has worked with clients of all ages across diverse settings, including adolescent substance use, in-patient psychiatry, psychiatric emergency, eating disorders, and complex pediatric care. Laura-Lee is dedicated to guiding individuals toward new paths of healing as part of her consultation work with clients undergoing ketamine treatments. She provides trauma-informed, evidence-based, and non-judgmental care, emphasizing the importance of safe and supportive therapeutic relationships. Originally from Nova Scotia, Laura-Lee now lives in British Columbia, where she enjoys adventuring with her daughter, family, and close friends.";
+  "Laura-Lee is a Registered Nurse with a Bachelor of Science in Nursing from Dalhousie University. With 14 years of experience, she has worked with clients of all ages across diverse settings, including adolescent substance use, in-patient psychiatry, psychiatric emergency, eating disorders, and complex pediatric care. Laura-Lee is dedicated to guiding individuals toward new paths of healing as part of her clinical work with patients. She provides trauma-informed, evidence-based, and non-judgmental care, emphasizing the importance of safe and supportive therapeutic relationships. Originally from Nova Scotia, Laura-Lee now lives in British Columbia, where she enjoys adventuring with her daughter, family, and close friends.";

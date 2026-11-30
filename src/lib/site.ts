@@ -1,7 +1,7 @@
 export const SITE = {
   name: "NeuroLinks Clinic",
   shortName: "NeuroLinks",
-  tagline: "Psychiatrist-led TMS & ketamine treatment in Nanaimo, BC",
+  tagline: "Psychiatrist-led assessment and TMS treatment in Nanaimo, BC",
   phone: "250-739-5530",
   phoneHref: "tel:2507395530",
   // Voice and fax use the same clinic number in every migrated source.
@@ -21,6 +21,8 @@ export const SITE = {
 } as const;
 
 /** Canonical public origin. Never derived from the request Host header. */
+/** Temporary public-content hold pending regulatory review. Keep CMS and clinical workflows intact. */
+export const PUBLIC_INSIGHTS_COMPLIANCE_HOLD = true;
 export const PRODUCTION_ORIGIN = "https://neurolinks.ca";
 export const PRODUCTION_HOST = "neurolinks.ca";
 export const WWW_HOST = "www.neurolinks.ca";

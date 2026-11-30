@@ -1,3 +1,4 @@
+import { PUBLIC_INSIGHTS_COMPLIANCE_HOLD } from "./site.ts";
 import { PRODUCTION_ORIGIN, productionUrl, withTrailingSlash } from "./site.ts";
 
 export const INSIGHTS_PATH = "/insights/";
@@ -50,7 +51,7 @@ export const TOPIC_PAGE_HREFS: Record<InsightsTopicSlug, string> = {
   "veterans-and-coverage": "/veterans/",
   tms: "/about-tms-treatment-on-psychiatric-illness/",
   "ketamine-and-spravato": "/ketamine-treatment-resistant-depression-nanaimo/",
-  "treatment-resistant-depression": "/services-psychiatric-tms-ketamine-treatment/",
+  "treatment-resistant-depression": "/services/",
   depression: "/about-tms-treatment-on-psychiatric-illness/",
   "ptsd-and-anxiety": "/veterans/",
 };
@@ -63,7 +64,7 @@ export const WORDS_PER_MINUTE = 220;
  * The Payload admin remains independent of this public-site switch.
  */
 export function isInsightsPublicEnabled() {
-  return process.env.NEXT_PUBLIC_INSIGHTS_ENABLED !== "false";
+  return !PUBLIC_INSIGHTS_COMPLIANCE_HOLD && process.env.NEXT_PUBLIC_INSIGHTS_ENABLED !== "false";
 }
 
 export function isInsightsPath(pathname: string) {
@@ -155,7 +156,7 @@ export function defaultCtaHref(
   }
   if (topics?.includes("tms")) return "/contact/";
   if (topics?.includes("treatment-resistant-depression")) {
-    return "/services-psychiatric-tms-ketamine-treatment/#assessment";
+    return "/services/#assessment";
   }
   return "/contact/";
 }

@@ -9,8 +9,7 @@ export type NavItem = {
 export const PRIMARY_NAV = [
   { href: "/", label: "Home" },
   { href: "/about-tms-treatment-on-psychiatric-illness/", label: "TMS" },
-  { href: "/ketamine-treatment-resistant-depression-nanaimo/", label: "Ketamine" },
-  { href: "/services-psychiatric-tms-ketamine-treatment/", label: "Services" },
+  { href: "/services/", label: "Services" },
   { href: "/veterans/", label: "Veterans" },
   { href: "/psychiatrist-tms-nanaimo/", label: "About" },
   { href: "/physician-referral/", label: "Referral" },
@@ -32,11 +31,7 @@ export const DESKTOP_NAV = PRIMARY_NAV;
 export const FOOTER_TREATMENTS = [
   { href: "/about-tms-treatment-on-psychiatric-illness/", label: "TMS Treatment" },
   {
-    href: "/ketamine-treatment-resistant-depression-nanaimo/",
-    label: "Ketamine Treatment",
-  },
-  {
-    href: "/services-psychiatric-tms-ketamine-treatment/",
+    href: "/services/",
     label: "Assessment & Treatment",
   },
 ] as const satisfies readonly NavItem[];

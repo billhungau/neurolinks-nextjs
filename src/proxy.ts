@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { lookupRedirect } from "@/lib/redirects";
+import { isWithdrawnPublicPath } from "@/lib/public-content-hold";
 import {
   CMS_API_PATH,
   hostnameFromHostHeader,
@@ -71,6 +72,11 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const host = hostnameFromHostHeader(request.headers.get("host"));
 
+  const imageSource = pathname === "/_next/image" ? request.nextUrl.searchParams.get("url") : null;
+  if (isWithdrawnPublicPath(pathname) || (imageSource && isWithdrawnPublicPath(imageSource))) {
+    return new NextResponse("This content is not publicly available.", { status: 410, headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" } });
+  }
+
   if (host === WWW_HOST) {
     const destination = new URL(`${PRODUCTION_ORIGIN}${withTrailingSlash(pathname)}`);
     preserveSearch(destination, search);
@@ -107,6 +113,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // Include extensioned files so www → apex also covers PDFs and media.
-    "/((?!_next/static|_next/image|_next/data).*)",
+    "/((?!_next/static|_next/data).*)",
   ],
 };

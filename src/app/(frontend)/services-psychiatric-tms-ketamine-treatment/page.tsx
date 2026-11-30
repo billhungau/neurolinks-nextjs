@@ -15,8 +15,8 @@ import "./services-refinements.css";
 export const metadata = pageMetadata({
   title: "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
   description:
-    "NeuroLinks Clinic in Nanaimo, BC specializes in TMS and ketamine therapy for depression, OCD and PTSD. Safe, effective, and evidence-based care.",
-  path: "/services-psychiatric-tms-ketamine-treatment/",
+    "NeuroLinks Clinic in Nanaimo, BC specializes in psychiatric assessment and TMS for depression, OCD and PTSD. Safe, effective, and evidence-based care.",
+  path: "/services/",
   image: PAGE_OG_IMAGES.services,
 });
 
@@ -27,7 +27,6 @@ const SVC_SECTIONS = [
   { id: "assessment", label: "Initial assessment" },
   { id: "psychometric", label: "Psychometric assessment" },
   { id: "tms", label: "TMS" },
-  { id: "ketamine", label: "Ketamine" },
   { id: "coverage", label: "Coverage" },
 ] as const;
 
@@ -50,8 +49,8 @@ const PATHWAY = [
   {
     index: "04",
     title: "Begin treatment",
-    body: "TMS or ketamine may be recommended when appropriate.",
-    options: ["TMS", "Ketamine"],
+    body: "Treatment is selected following individual assessment.",
+    options: ["TMS", "Individualized care"],
   },
   {
     index: "05",
@@ -63,7 +62,7 @@ const PATHWAY = [
 const ASSESSMENT_MARKERS = [
   "Diagnosis and treatment history",
   "Individual clinical needs",
-  "Potential options including TMS and ketamine",
+  "Individualized treatment options",
 ] as const;
 
 const MEASURE = ["Baseline", "During treatment", "Follow-up"] as const;
@@ -137,36 +136,6 @@ const TMS_DETAILS = [
   },
 ] as const;
 
-const KETAMINE_GROUPS = [
-  {
-    title: "Treatment schedule",
-    body: (
-      <>
-        Ketamine therapy is typically given <strong>2 days a week</strong>, over{" "}
-        <strong>3 weeks</strong>.
-      </>
-    ),
-  },
-  {
-    title: "Rapid-acting potential",
-    body: (
-      <>
-        Some patients experience improvement within hours or days, although several treatments
-        may be required and not everyone responds. The timing, degree and duration of benefit
-        vary.
-      </>
-    ),
-  },
-  {
-    title: "Psychiatrist oversight and monitoring",
-    body: (
-      <>
-        Ketamine is administered by a registered nurse under psychiatrist supervision, with
-        appropriate monitoring before, during and after treatment.
-      </>
-    ),
-  },
-] as const;
 
 const COVERAGE = [
   {
@@ -216,7 +185,7 @@ export default function ServicesPage() {
       <section id="svc-hero" className="svc-hero relative overflow-hidden bg-[var(--nl-navy)]">
         <div className="absolute inset-0">
           <Image
-            src={MEDIA.servicesBanner}
+            src={MEDIA.aboutHero}
             alt={HERO_ALT}
             fill
             priority
@@ -309,7 +278,7 @@ export default function ServicesPage() {
               <p className="tms-lede mt-4">
                 Living with a mental health condition can feel isolating and discouraging. You
                 are not alone. A NeuroLinks psychiatrist can review your diagnosis and treatment
-                history and discuss appropriate options, which may include TMS or ketamine when
+                history and discuss appropriate options, which may include TMS when
                 clinically suitable.
               </p>
               <ul className="tms-facts">
@@ -392,44 +361,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="ketamine" className="tms-section ket-gold">
-        <div className="tms-wrap">
-          <Reveal>
-            <div className="svc-split svc-split-rev svc-ket">
-              <div>
-                <Eyebrow>Rapid-acting treatment option</Eyebrow>
-                <h2 className="tms-h2 mt-3">Ketamine Therapy</h2>
-                <h3 className="svc-group-label svc-group-label-gold">Treatment schedule</h3>
-                <p className="tms-lede mt-2">{KETAMINE_GROUPS[0].body}</p>
-                {KETAMINE_GROUPS.slice(1).map((item) => (
-                  <div key={item.title} className="svc-ket-point">
-                    <h3 className="svc-group-label svc-group-label-gold">{item.title}</h3>
-                    <p className="tms-lede mt-2">{item.body}</p>
-                  </div>
-                ))}
-                <p className="mt-6">
-                  <Link
-                    href="/ketamine-treatment-resistant-depression-nanaimo/"
-                    className="tms-text-link"
-                  >
-                    Learn more about ketamine therapy
-                  </Link>
-                </p>
-              </div>
-              <div className="svc-photo svc-photo-ket">
-                <Image
-                  src={MEDIA.ketamineOrchidVial}
-                  alt="Ketamine vial beside white orchids on a clinic windowsill."
-                  fill
-                  sizes={IMG_SIZES.half}
-                  loading="lazy"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       <section id="coverage" className="tms-section bg-white">
         <div className="tms-wrap">
@@ -438,8 +369,7 @@ export default function ServicesPage() {
             <h2 className="tms-h2 mt-3">Coverage and financial considerations</h2>
             <p className="tms-lede mt-4">
               Our mission is to improve the mental well-being and functioning of as many
-              patients as possible by delivering safe and effective therapies. However, TMS and
-              Ketamine are unfortunately not covered by the Medical Services Plan (MSP).
+              patients as possible by delivering safe and effective therapies. However, TMS is not generally covered by the Medical Services Plan (MSP).
               NeuroLinks would like to increase the coverage of these therapies in the following
               ways:
             </p>
@@ -460,8 +390,7 @@ export default function ServicesPage() {
           <Reveal>
             <h2 className="tms-h2">Ready to explore your treatment options?</h2>
             <p className="tms-lede tms-lede-on-dark mt-4">
-              Contact NeuroLinks to learn more about psychiatric assessment, TMS and ketamine
-              treatment.
+              Contact NeuroLinks to learn more about psychiatric assessment and TMS treatment.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/contact/" variant="accent">

@@ -1,3 +1,5 @@
+import { PUBLIC_INSIGHTS_COMPLIANCE_HOLD } from "../lib/site.ts";
+
 /**
  * Access control for the NeuroLinks CMS.
  *
@@ -38,8 +40,8 @@ export function authenticated(args: AccessArgs): boolean {
 }
 
 /** Public read of always-public support data. */
-export function anyone(): boolean {
-  return true;
+export function anyone(args?: AccessArgs): boolean {
+  return !PUBLIC_INSIGHTS_COMPLIANCE_HOLD || Boolean(args && isCmsUser(args));
 }
 
 /**
@@ -49,7 +51,7 @@ export function anyone(): boolean {
  */
 export function publishedOrAuthenticated(args: AccessArgs) {
   if (isCmsUser(args)) return true;
-  return PUBLISHED_CONSTRAINT;
+  return PUBLIC_INSIGHTS_COMPLIANCE_HOLD ? false : PUBLISHED_CONSTRAINT;
 }
 
 /** Field-level guard for editorial notes that must never reach the public. */
