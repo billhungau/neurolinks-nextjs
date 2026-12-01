@@ -155,7 +155,7 @@ export default function VeteransPage() {
         </section>
 
         <section id="treatment-options" className="vet-treatment-section vet-anchor-target">
-          <div className="tms-wrap">
+          <div className="tms-wrap vet-treatment-content">
             <Reveal>
               <Eyebrow>Specialist treatment</Eyebrow>
               <h2 className="tms-h2 mt-3">
