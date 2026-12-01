@@ -26,7 +26,6 @@ const TREATMENT_SECTIONS = [
   { id: "what-to-expect", label: "What to expect" },
   { id: "how-ketamine-works", label: "How it works" },
   { id: "conditions", label: "Conditions" },
-  { id: "safety", label: "Safety" },
   { id: "faqs", label: "FAQs" },
 ] as const;
 
@@ -66,7 +65,7 @@ const SUPPORT = [
     index: "03",
     stage: "After treatment",
     title: "Make sense of the experience",
-    body: "After the session, your nurse helps you reflect on the experience, discuss any difficult feelings and consider what may be helpful in your daily life.",
+    body: "After the session, your nurse helps you reflect on the experience, discuss any difficult feelings and consider what may be helpful in your daily life. At follow-up, we review your progress and any side effects before deciding on next steps.",
   },
 ] as const;
 
@@ -81,16 +80,6 @@ const INDIVIDUAL = [
   "Anxiety disorders",
   "Obsessive-compulsive disorder",
   "Selected pain conditions",
-] as const;
-
-const SELECTION = [
-  "diagnosis and previous treatment",
-  "relevant medical and cardiovascular factors",
-  "current medications",
-  "substance-use considerations",
-  "pregnancy considerations where relevant",
-  "previous adverse reactions",
-  "ability to participate safely in treatment and follow-up",
 ] as const;
 
 function RippleMotif() {
@@ -189,10 +178,10 @@ export default function NmdaTreatmentPage() {
         <div className="tms-wrap">
           <Reveal>
             <h2 className="tms-h2">Support before, during and after every session</h2>
-            <p className="tms-lede mt-4">
-              An experienced registered nurse helps you prepare for each treatment, supports you
-              throughout the experience and helps you reflect afterward. Your vital signs are
-              monitored alongside your comfort and wellbeing.
+            <p id="safety" className="tms-lede mt-4">
+              Before treatment, your psychiatrist reviews your medical history, current medications
+              and previous treatments. They explain potential side effects and alternatives so you
+              can decide whether to proceed.
             </p>
             <p className="ket-admin">
               The medication is given by injection at the clinic by a registered nurse under
@@ -281,38 +270,6 @@ export default function NmdaTreatmentPage() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="safety" className="tms-section bg-white">
-        <div className="tms-wrap">
-          <Reveal>
-            <h2 className="tms-h2">Careful selection and monitored treatment</h2>
-            <div className="ket-safety">
-              <div>
-                <h3>Careful patient selection</h3>
-                <p>
-                  Suitability is assessed individually before treatment is recommended. A
-                  psychiatrist reviews your diagnosis, previous treatments, medical history and
-                  relevant safety considerations, then discusses whether supervised treatment may be
-                  appropriate.
-                </p>
-                <ul>
-                  {SELECTION.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Monitored treatment</h3>
-                <p>
-                  Treatment occurs in a controlled clinical setting. Response and tolerability
-                  are monitored. Temporary psychological and physical effects can occur, and the
-                  treatment plan may be adjusted according to clinical response.
-                </p>
               </div>
             </div>
           </Reveal>
