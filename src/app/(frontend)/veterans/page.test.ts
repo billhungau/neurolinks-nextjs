@@ -356,7 +356,11 @@ test("the Services page no longer claims blanket Medavie Blue Cross coverage", (
     ),
     false,
   );
-  assert.match(servicesPage, /VETERAN_COVERAGE_STATEMENT/);
+  assert.match(
+    servicesPage,
+    /Veterans Affairs Canada may authorize TMS in eligible cases/,
+  );
+  assert.match(servicesPage, /written authorization from VAC and Medavie Blue Cross is required/);
   assert.match(servicesPage, /title: "Veterans Affairs Canada and Medavie Blue Cross"/);
   assert.match(servicesPage, /className="svc-fee"/);
 });
