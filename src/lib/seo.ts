@@ -46,7 +46,7 @@ export const PAGE_OG_IMAGES = {
     path: "/media/og/home.jpg",
     width: 1200,
     height: 630,
-    alt: "TMS coil and ketamine vial at NeuroLinks in Nanaimo",
+    alt: "TMS coil and medication vial at NeuroLinks in Nanaimo",
   },
   tms: {
     path: "/media/og/tms.jpg",

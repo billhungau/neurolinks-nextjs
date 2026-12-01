@@ -12,10 +12,10 @@ export const PAGE_MANIFEST = [
   {
     wpId: 1318,
     route: "/",
-    title: "Transcranial Magnetic Stimulation (TMS) and Ketamine Therapy in Nanaimo, BC – NeuroLinks",
-    seoTitle: "TMS & Ketamine Therapy in Nanaimo, BC | NeuroLinks",
+    title: "Transcranial Magnetic Stimulation (TMS) and Supervised NMDA Medication Treatment in Nanaimo, BC – NeuroLinks",
+    seoTitle: "TMS & NMDA Treatment in Nanaimo, BC | NeuroLinks",
     seoDescription:
-      "NeuroLinks Clinic in Nanaimo, BC offers Transcranial Magnetic Stimulation (TMS) and Ketamine therapy for treatment-resistant depression, OCD, and PTSD.",
+      "NeuroLinks Clinic in Nanaimo, BC offers psychiatric assessment, TMS and supervised NMDA treatment.",
     inSitemap: true,
   },
   {
@@ -42,7 +42,7 @@ export const PAGE_MANIFEST = [
     title: "Services",
     seoTitle: "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
     seoDescription:
-      "NeuroLinks Clinic in Nanaimo, BC specializes in TMS and ketamine therapy for depression, OCD and PTSD. Safe, effective, and evidence-based care.",
+      "NeuroLinks Clinic in Nanaimo, BC specializes in psychiatric assessment, TMS and supervised NMDA treatment.",
     inSitemap: true,
   },
   {
@@ -85,7 +85,7 @@ export const PAGE_MANIFEST = [
   {
     wpId: 5932,
     route: "/neurolinks-psychiatry-nanaimo-bc/",
-    title: "NeuroLinks Psychiatry TMS and Ketamine Therapy in Nanaimo",
+    title: "NeuroLinks Psychiatry TMS and Supervised NMDA Medication Treatment in Nanaimo",
     seoTitle: "Psychiatry Clinic in Nanaimo, BC | TMS & Ketamine | NeuroLinks",
     seoDescription:
       "NeuroLinks is a psychiatrist-led psychiatry clinic in Nanaimo offering evidence-based care, including TMS and ketamine therapy, for treatment-resistant depression and related conditions.",

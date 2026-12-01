@@ -16,7 +16,7 @@ const ketaminePage = readFileSync(
 
 test("services ketamine section uses the supplied orchid vial still", () => {
   assert.match(page, /MEDIA\.ketamineOrchidVial/);
-  assert.match(page, /Ketamine vial beside white orchids on a clinic windowsill\./);
+  assert.match(page, /Medication vial beside white orchids on a clinic windowsill\./);
   assert.equal(page.includes("MEDIA.ketamineVial"), false);
   assert.match(page, /loading="lazy"/);
   assert.match(page, /object-cover object-center/);
