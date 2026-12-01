@@ -9,7 +9,6 @@ import {
   VETERAN_COORDINATION_PRIMARY_CTA,
   VETERAN_COORDINATION_SECONDARY_CTA,
   VETERAN_COVERAGE,
-  VETERAN_COVERAGE_STATEMENT,
   VETERAN_EXPERIENCE,
   VETERAN_EXPERIENCE_POINTS,
   VETERAN_FAQS,
@@ -29,7 +28,7 @@ test("trust strip states the four supplied Veteran facts", () => {
   assert.deepEqual([...VETERAN_TRUST], [
     "Psychiatrist-led care",
     "Experience treating Veterans",
-    "TMS and ketamine options",
+    "TMS and IM ketamine",
     "VAC authorization support",
   ]);
 });
@@ -118,7 +117,7 @@ test("Veteran pathway is four shortened steps with shared-component icons", () =
   );
   assert.match(VETERAN_PATHWAY[0].body, /You do not need to choose a treatment before contacting us/);
   assert.match(VETERAN_PATHWAY[2].body, /Medavie Blue Cross/);
-  assert.match(VETERAN_PATHWAY[2].body, /must be taking an antidepressant/);
+  assert.match(VETERAN_PATHWAY[2].body, /prepares the clinical rationale/);
   assert.deepEqual(
     { ...VETERAN_PATHWAY_CTA },
     { href: "#veterans-contact", label: "Talk with our team" },
@@ -159,9 +158,14 @@ test("coverage copy never promises approval and keeps the official VAC page", ()
   assert.equal(VETERAN_COVERAGE.heading, "Clear information before treatment begins");
   const body = VETERAN_COVERAGE.body.join(" ");
   assert.match(body, /Coverage is not automatic/);
-  assert.match(body, /IM ketamine treatment offered by NeuroLinks is not included/);
-  assert.match(body, /must be taking an antidepressant/);
-  assert.match(body, /only after authorization has been confirmed/);
+  assert.match(body, /written authorization must be confirmed before treatment begins/);
+  assert.deepEqual(
+    VETERAN_COVERAGE.options.map(({ treatment, status }) => [treatment, status]),
+    [
+      ["TMS", "May be authorized by VAC"],
+      ["IM ketamine", "Not included in the current VAC benefit schedule"],
+    ],
+  );
   assert.equal(VETERAN_COVERAGE.coordinationHeading, "Already working with a clinician or case manager?");
   assert.match(VETERAN_COVERAGE.coordination, /With the Veteran/);
   assert.equal(
@@ -170,22 +174,10 @@ test("coverage copy never promises approval and keeps the official VAC page", ()
   );
 });
 
-test("the shared coverage statement replaces the blanket Medavie wording", () => {
-  assert.match(
-    VETERAN_COVERAGE_STATEMENT,
-    /^Veterans Affairs Canada may authorize TMS or Spravato® treatment in eligible cases\./,
-  );
-  assert.match(VETERAN_COVERAGE_STATEMENT, /IM ketamine/);
-  assert.match(VETERAN_COVERAGE_STATEMENT, /not included in the current VAC benefit schedule/);
-  assert.match(VETERAN_COVERAGE_STATEMENT, /Coverage is not automatic/);
-  assert.equal(VETERAN_COVERAGE_STATEMENT.includes("is covered by the Medavie Blue Cross"), false);
-});
-
-test("Veterans FAQ is the six conversion questions in order", () => {
+test("Veterans FAQ retains the five referral and treatment questions in order", () => {
   assert.deepEqual(
     VETERAN_FAQS.map((item) => item.q),
     [
-      "What is usually required for Spravato coverage?",
       "Will NeuroLinks help obtain preauthorization?",
       "Do I need a physician referral?",
       "Why might NeuroLinks recommend TMS first?",
@@ -216,20 +208,12 @@ test("Veterans FAQ answers stay JSON-LD safe, concise and promise nothing", () =
 test("individual-situation answers say so instead of committing", () => {
   const byQuestion = new Map(VETERAN_FAQS.map((item) => [item.q, faqAnswerText(item.a)]));
   assert.match(
-    byQuestion.get("What is usually required for Spravato coverage?")!,
-    /must be taking an antidepressant/,
-  );
-  assert.match(
-    byQuestion.get("What is usually required for Spravato coverage?")!,
-    /antipsychotic augmentation/,
-  );
-  assert.match(
     byQuestion.get("Why might NeuroLinks recommend TMS first?")!,
     /sedation or dissociation/,
   );
   assert.match(
     byQuestion.get("Why might NeuroLinks recommend TMS first?")!,
-    /decision remains with VAC and Medavie Blue Cross/,
+    /review your symptoms, previous treatments and preferences/,
   );
   assert.match(
     byQuestion.get("Will NeuroLinks help obtain preauthorization?")!,

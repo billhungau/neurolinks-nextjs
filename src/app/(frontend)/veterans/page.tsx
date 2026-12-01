@@ -70,7 +70,7 @@ const APPROACH_POINTS = [
   },
   {
     title: "More than one treatment option",
-    body: "TMS, Spravato and IM ketamine are available when clinically appropriate.",
+    body: "TMS and IM ketamine are available when clinically appropriate.",
   },
 ] as const;
 
