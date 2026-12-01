@@ -336,9 +336,11 @@
   opacity: 0.82;
 }
 
-.vet-treatment-grid {
+.vet-treatment-section .vet-treatment-content {
   max-width: 48rem;
-  margin-inline: auto;
+}
+
+.vet-treatment-grid {
   margin-top: 2.25rem;
 }
 
@@ -414,7 +416,6 @@
 
 .vet-treatment-foot {
   display: flex;
-  justify-content: center;
   margin-top: 1.65rem;
 }
 
