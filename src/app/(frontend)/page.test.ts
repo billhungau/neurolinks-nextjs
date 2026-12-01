@@ -47,7 +47,7 @@ test("homepage treatment cards keep the published wording and destinations", () 
   );
   assert.match(
     treatment,
-    /It is administered through intramuscular and subcutaneous injections in a controlled clinical setting with medical supervision/,
+    /It is administered by intramuscular injection in a controlled clinical setting with medical supervision/,
   );
   assert.match(treatment, /Discover how TMS could help/);
   assert.match(treatment, /Learn about this treatment/);

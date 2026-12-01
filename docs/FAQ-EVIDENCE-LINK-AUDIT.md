@@ -25,7 +25,7 @@ Checked from this environment on 31 August 2026 with `GET`/`HEAD` follow-redirec
 | Is the effect of TMS durable? | `Read more about the study` | https://pubmed.ncbi.nlm.nih.gov/30344109/ | 203 | Freely reachable PubMed record |
 | Is a shorter but more intensive course of TMS available? | `controlled study` | https://ajp.psychiatryonline.org/doi/10.1176/appi.ajp.2021.20101429 | 403 | Publisher-gated / paywalled |
 
-## Ketamine FAQ (12 citations)
+## Ketamine FAQ (11 citations)
 
 | FAQ question | Linked phrase | Destination URL | HTTP result | Access (apparent) |
 | --- | --- | --- | --- | --- |
@@ -36,7 +36,6 @@ Checked from this environment on 31 August 2026 with `GET`/`HEAD` follow-redirec
 | What factors affect the treatment outcome? | `Positive predictors` | https://www.liebertpub.com/doi/abs/10.1089/cap.2023.0047 | 403; redirect to Sage | Publisher moved the journal; original Liebert URL kept |
 | What factors affect the treatment outcome? | `Negative outcome predictors` | https://onlinelibrary.wiley.com/doi/abs/10.1002/hup.2836 | 403 | Publisher-gated / paywalled |
 | How is ketamine administered? | `intramuscular` | https://link.springer.com/article/10.1186/s12888-022-04268-5 | 200; cookie interstitial | Open-access article |
-| How is ketamine administered? | `subcutaneous injections` | https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full | 200 | Freely reachable |
 | Is ketamine treatment safe? | `most studies` | https://www.sciencedirect.com/science/article/pii/S0022395621001369 | 403 | Publisher-gated / paywalled |
 | Is ketamine treatment safe? | `side effects` | https://www.clinicalkey.com/#!/content/playContent/1-s2.0-S2215036617302729 | 200 | Login-restricted (ClinicalKey); original citation kept |
 | Is ketamine treatment FDA-approved? | `esketamine might not work as well as the full mixture of ketamine` | https://www.sciencedirect.com/science/article/pii/S016503272032766X | 403 | Publisher-gated / paywalled |

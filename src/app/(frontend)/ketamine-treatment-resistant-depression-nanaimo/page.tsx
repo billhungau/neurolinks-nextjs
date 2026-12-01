@@ -160,8 +160,8 @@ export default function NmdaTreatmentPage() {
               can decide whether to proceed.
             </p>
             <p className="ket-admin">
-              The medication is given by injection at the clinic by a registered nurse under
-              psychiatrist supervision.
+              A registered nurse gives the medication by intramuscular injection at the clinic
+              under psychiatrist supervision.
             </p>
             <div className="ket-support-block">
               <div className="ket-support-rule" aria-hidden="true" />
