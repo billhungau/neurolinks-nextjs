@@ -30,10 +30,10 @@ export const PAGE_MANIFEST = [
   {
     wpId: 4760,
     route: "/ketamine-treatment-resistant-depression-nanaimo/",
-    title: "Ketamine's Path to Healing Treatment-Resistant Mental Illness",
-    seoTitle: "Ketamine Therapy in Nanaimo, BC | NeuroLinks",
+    title: "Supervised NMDA Medication Treatment",
+    seoTitle: "NMDA Treatment in Nanaimo, BC | NeuroLinks",
     seoDescription:
-      "Discover ketamine treatment at NeuroLinks, Nanaimo. Effective for depression, OCD, PTSD and anxiety when other treatments haven’t worked.",
+      "Learn what to expect from supervised in-clinic NMDA treatment in Nanaimo, BC, including psychiatric assessment, nurse monitoring and follow-up.",
     inSitemap: true,
   },
   {

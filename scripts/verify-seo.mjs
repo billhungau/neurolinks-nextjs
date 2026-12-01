@@ -37,7 +37,7 @@ const TITLES = {
   "/about-tms-treatment-on-psychiatric-illness/":
     "TMS Therapy in Nanaimo, Vancouver Island | NeuroLinks",
   "/ketamine-treatment-resistant-depression-nanaimo/":
-    "Ketamine Therapy in Nanaimo, BC | NeuroLinks",
+    "NMDA Treatment in Nanaimo, BC | NeuroLinks Clinic",
   "/services-psychiatric-tms-ketamine-treatment/":
     "Psychiatric Assessment &amp; Treatment in Nanaimo | NeuroLinks",
   "/veterans/": "Mental Health Treatment for Veterans in BC | NeuroLinks",
