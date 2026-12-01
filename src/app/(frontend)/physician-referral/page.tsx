@@ -7,9 +7,9 @@ import { IMG_SIZES } from "@/lib/image-sizes";
 import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Refer a Patient for TMS or Ketamine | NeuroLinks",
+  title: "Physician Referral for Interventional Psychiatry | NeuroLinks",
   description:
-    "Refer a patient to NeuroLinks for TMS or ketamine treatment in Nanaimo, BC. Complete the online form or fax the PDF referral.",
+    "Refer a patient to NeuroLinks for specialist psychiatric assessment and treatment in Nanaimo, BC. Complete the online form or fax the PDF referral.",
   path: "/physician-referral/",
   image: PAGE_OG_IMAGES.referral,
 });

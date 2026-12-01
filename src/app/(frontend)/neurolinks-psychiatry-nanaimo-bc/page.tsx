@@ -36,9 +36,9 @@ import { SITE } from "@/lib/site";
 import "./landing-refinements.css";
 
 export const metadata = pageMetadata({
-  title: "Psychiatry Clinic in Nanaimo, BC | TMS & Ketamine | NeuroLinks",
+  title: "Psychiatry Clinic in Nanaimo, BC | NeuroLinks",
   description:
-    "NeuroLinks is a psychiatrist-led psychiatry clinic in Nanaimo offering evidence-based care, including TMS and ketamine therapy, for treatment-resistant depression and related conditions.",
+    "NeuroLinks provides psychiatrist-led assessment and individualized treatment planning for depression and related mental health conditions in Nanaimo, BC.",
   path: "/neurolinks-psychiatry-nanaimo-bc/",
   image: PAGE_OG_IMAGES.landing,
   robots: adsLandingRobots,
@@ -57,7 +57,7 @@ const TREATMENT_VIDEOS = {
   },
 } as const;
 
-const HERO_ALT = "TMS coil on the left and ketamine vial on the right at NeuroLinks";
+const HERO_ALT = "TMS coil on the left and medication vial on the right at NeuroLinks";
 
 type CoverageIconName = (typeof LANDING_COVERAGE)[number]["icon"];
 

@@ -50,9 +50,9 @@ export const PAGE_MANIFEST = [
     wpId: 0,
     route: "/veterans/",
     title: "Care for Veterans",
-    seoTitle: "TMS & Ketamine Treatment for Veterans in BC | NeuroLinks",
+    seoTitle: "Mental Health Treatment for Veterans in BC | NeuroLinks",
     seoDescription:
-      "Psychiatrist-led assessment, TMS and ketamine treatment for Veterans in BC, with support navigating VAC and Medavie Blue Cross preauthorization.",
+      "Psychiatrist-led assessment and treatment for Veterans experiencing depression, anxiety or trauma-related symptoms, with support preparing VAC preauthorization documentation.",
     inSitemap: true,
   },
   {
@@ -61,23 +61,23 @@ export const PAGE_MANIFEST = [
     title: "About Us",
     seoTitle: "Dr. Chi Hung Au & Our Team | NeuroLinks Nanaimo",
     seoDescription:
-      "NeuroLinks in Nanaimo offers expert psychiatric care, TMS therapy, and ketamine treatment for depression and OCD. Book a consultation today.",
+      "Meet Dr. Chi Hung Au and the NeuroLinks team in Nanaimo. Learn about our psychiatrist-led interventional psychiatry services and individualized approach to care.",
     inSitemap: true,
   },
   {
     wpId: 1428,
     route: "/physician-referral/",
     title: "Physician Referral",
-    seoTitle: "Refer a Patient for TMS or Ketamine | NeuroLinks",
+    seoTitle: "Physician Referral for Interventional Psychiatry | NeuroLinks",
     seoDescription:
-      "Refer a patient to NeuroLinks for TMS or ketamine treatment in Nanaimo, BC. Complete the online form or fax the PDF referral.",
+      "Refer a patient to NeuroLinks for specialist psychiatric assessment and treatment in Nanaimo, BC. Complete the online form or fax the PDF referral.",
     inSitemap: true,
   },
   {
     wpId: 1457,
     route: "/contact/",
     title: "Contact",
-    seoTitle: "Contact NeuroLinks | Nanaimo TMS & Ketamine Clinic",
+    seoTitle: "Contact NeuroLinks | Nanaimo Psychiatry & TMS Clinic",
     seoDescription:
       "Contact NeuroLinks at 202-6010 Brickyard Road, Nanaimo. Phone 250-739-5530 or email contact@neurolinks.ca.",
     inSitemap: true,
@@ -86,9 +86,9 @@ export const PAGE_MANIFEST = [
     wpId: 5932,
     route: "/neurolinks-psychiatry-nanaimo-bc/",
     title: "NeuroLinks Psychiatry TMS and Supervised NMDA Medication Treatment in Nanaimo",
-    seoTitle: "Psychiatry Clinic in Nanaimo, BC | TMS & Ketamine | NeuroLinks",
+    seoTitle: "Psychiatry Clinic in Nanaimo, BC | NeuroLinks",
     seoDescription:
-      "NeuroLinks is a psychiatrist-led psychiatry clinic in Nanaimo offering evidence-based care, including TMS and ketamine therapy, for treatment-resistant depression and related conditions.",
+      "NeuroLinks provides psychiatrist-led assessment and individualized treatment planning for depression and related mental health conditions in Nanaimo, BC.",
     layout: "landing",
     inSitemap: false,
   },

@@ -58,7 +58,7 @@ export const PAGE_OG_IMAGES = {
     path: "/media/og/ketamine.jpg",
     width: 1200,
     height: 630,
-    alt: "Ketamine treatment room at NeuroLinks in Nanaimo",
+    alt: "Clinical treatment room at NeuroLinks in Nanaimo",
   },
   services: {
     path: "/media/og/services.jpg",
