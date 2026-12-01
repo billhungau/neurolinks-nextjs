@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { TextLink } from "@/components/TextLink";
+import { TmsDisclosure } from "@/components/tms/TmsDisclosure";
 import { TmsSectionNav } from "@/components/tms/TmsSectionNav";
 import type { FaqItem } from "@/content/faqs";
 import { MEDIA } from "@/lib/media";
@@ -24,7 +25,7 @@ const TREATMENT_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "what-to-expect", label: "What to expect" },
   { id: "how-ketamine-works", label: "How it works" },
-  { id: "conditions", label: "Assessment" },
+  { id: "conditions", label: "Conditions" },
   { id: "safety", label: "Safety" },
   { id: "faqs", label: "FAQs" },
 ] as const;
@@ -67,6 +68,19 @@ const SUPPORT = [
     title: "Make sense of the experience",
     body: "After the session, your nurse helps you reflect on the experience, discuss any difficult feelings and consider what may be helpful in your daily life.",
   },
+] as const;
+
+const PRINCIPAL = [
+  "Major depressive disorder",
+  "Treatment-resistant depression",
+  "Bipolar depression",
+] as const;
+
+const INDIVIDUAL = [
+  "Post-traumatic stress disorder",
+  "Anxiety disorders",
+  "Obsessive-compulsive disorder",
+  "Selected pain conditions",
 ] as const;
 
 const SELECTION = [
@@ -203,16 +217,41 @@ export default function NmdaTreatmentPage() {
 
       <section id="how-ketamine-works" className="tms-section ket-gold">
         <div className="tms-wrap">
-          <Reveal>
+          <Reveal className="ket-mech">
             <div className="relative">
               <RippleMotif />
-              <h2 className="tms-h2">What does NMDA mean?</h2>
+              <h2 className="tms-h2">How NMDA treatment works</h2>
               <p className="tms-lede mt-4">
-                NMDA receptors are involved in glutamate signalling, one way brain cells communicate.
-                The medication used in this treatment acts on these receptors. Your psychiatrist
-                can explain what the available evidence means for your situation.
+                The medication acts on NMDA receptors. Its effects on mood are thought to involve
+                changes in glutamate signalling and neuroplasticity. The precise antidepressant
+                mechanism remains an active area of research.
               </p>
             </div>
+            <TmsDisclosure summary="Read more about proposed mechanisms">
+              <ul>
+                <li>
+                  The medication temporarily blocks NMDA receptors. These receptors help regulate
+                  communication between brain cells.
+                </li>
+                <li>
+                  The medication may affect signalling through glutamate, a chemical that helps brain
+                  cells communicate. Researchers are studying how changes in this signalling may
+                  affect mood.
+                </li>
+                <li>
+                  Researchers are also studying possible effects on{" "}
+                  <a
+                    href="https://www.nature.com/articles/s41398-023-02451-0"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    brain plasticity
+                  </a>
+                  , including processes that involve proteins such as brain-derived neurotrophic
+                  factor (BDNF).
+                </li>
+              </ul>
+            </TmsDisclosure>
           </Reveal>
         </div>
       </section>
@@ -220,12 +259,30 @@ export default function NmdaTreatmentPage() {
       <section id="conditions" className="tms-section tms-mist">
         <div className="tms-wrap">
           <Reveal>
-            <h2 className="tms-h2">Who is assessed for treatment?</h2>
+            <h2 className="tms-h2">Conditions considered for NMDA treatment</h2>
             <p className="tms-lede mt-4">
-              We assess adults with depression that has been difficult to treat. Your psychiatrist
-              considers your diagnosis, previous treatment response and preferences when discussing
-              next steps.
+              The evidence and regulatory status vary by condition. Your psychiatrist reviews your
+              diagnosis and treatment history to determine whether supervised in-clinic treatment
+              may be appropriate for you.
             </p>
+            <div className="tms-condition-grid">
+              <div>
+                <h3>Principal clinical focus</h3>
+                <ul>
+                  {PRINCIPAL.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Considered individually</h3>
+                <ul>
+                  {INDIVIDUAL.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
