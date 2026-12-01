@@ -58,12 +58,12 @@ export const TOPIC_PAGE_HREFS: Record<InsightsTopicSlug, string> = {
 export const WORDS_PER_MINUTE = 220;
 
 /**
- * Public Insights listing and article URLs are launched by default.
- * Set NEXT_PUBLIC_INSIGHTS_ENABLED=false as an explicit emergency kill switch.
+ * Public Insights is temporarily disabled pending editorial review.
+ * Set NEXT_PUBLIC_INSIGHTS_ENABLED=true to restore public access.
  * The Payload admin remains independent of this public-site switch.
  */
 export function isInsightsPublicEnabled() {
-  return process.env.NEXT_PUBLIC_INSIGHTS_ENABLED !== "false";
+  return process.env.NEXT_PUBLIC_INSIGHTS_ENABLED === "true";
 }
 
 export function isInsightsPath(pathname: string) {
