@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { PhysicianReferralForm } from "@/components/forms/PhysicianReferralForm";
 import { REFERRAL_PDF_URL } from "@/lib/referral-form";
 import { SITE } from "@/lib/site";
@@ -112,6 +112,12 @@ function SummaryRow({ label, children }: { label: string; children: ReactNode })
 
 export function PhysicianReferralExperience() {
   const [snapshot, setSnapshot] = useState<ReferralSnapshot>(EMPTY_SNAPSHOT);
+  const [hasAttested, setHasAttested] = useState(false);
+  const instructions = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (hasAttested) instructions.current?.focus();
+  }, [hasAttested]);
 
   function handleSubmitCapture(event: FormEvent<HTMLDivElement>) {
     const target = event.target;
@@ -122,10 +128,37 @@ export function PhysicianReferralExperience() {
 
   const patientName = [snapshot.patientFirstName, snapshot.patientLastName].filter(Boolean).join(" ");
 
+  if (!hasAttested) {
+    return (
+      <section
+        aria-labelledby="referral-attestation-title"
+        className="ref-form-frame mt-9 max-w-[46rem] !p-5 sm:!p-8"
+      >
+        <h2
+          id="referral-attestation-title"
+          className="font-serif text-[clamp(1.5rem,4vw,1.875rem)] font-semibold leading-tight text-[var(--nl-navy)]"
+        >
+          For healthcare professionals
+        </h2>
+        <p className="mt-3 max-w-[37rem] leading-relaxed text-[var(--nl-muted)]">
+          Please confirm you&apos;re a licensed healthcare professional to continue to the online
+          referral form or download the fax referral form.
+        </p>
+        <button
+          type="button"
+          onClick={() => setHasAttested(true)}
+          className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--nl-radius)] bg-[var(--nl-yellow)] px-4 py-2.5 text-sm font-semibold text-[var(--nl-navy)] hover:bg-[var(--nl-yellow-hover)] sm:w-auto sm:px-6"
+        >
+          I&apos;m a licensed healthcare professional
+        </button>
+      </section>
+    );
+  }
+
   return (
     <div className="physician-referral-experience" onSubmitCapture={handleSubmitCapture}>
       <div className="referral-entry">
-        <p className="ref-instruction">
+        <p className="ref-instruction" ref={instructions} tabIndex={-1}>
           Please fill out the online referral form below. Alternatively, you may download the{" "}
           <a href={REFERRAL_PDF_URL} rel="noopener noreferrer" target="_blank">
             PDF referral form
