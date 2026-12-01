@@ -20,7 +20,7 @@ import {
   VETERAN_PATHWAY_HEADING,
   VETERAN_PATHWAY_INTRO,
   VETERAN_TREATMENT_CTA,
-  VETERAN_TREATMENTS,
+  VETERAN_TMS,
   VETERAN_TRUST,
 } from "./veterans.ts";
 
@@ -28,7 +28,7 @@ test("trust strip states the four supplied Veteran facts", () => {
   assert.deepEqual([...VETERAN_TRUST], [
     "Psychiatrist-led care",
     "Experience treating Veterans",
-    "TMS and IM ketamine",
+    "TMS treatment",
     "VAC authorization support",
   ]);
 });
@@ -65,37 +65,11 @@ test("condition panels stay contextual and do not carry outbound CTAs", () => {
   assert.equal("linkLabel" in VETERAN_CONDITIONS[0], false);
 });
 
-test("treatment panels stay scannable and cautious", () => {
-  assert.deepEqual(
-    VETERAN_TREATMENTS.map((item) => item.key),
-    ["tms", "ketamine"],
-  );
-  const [tms, ketamine] = VETERAN_TREATMENTS;
-
-  assert.equal(tms.title, "Non-invasive treatment that works differently from medication");
-  assert.match(tms.body, /sedation or anaesthesia is not required/);
-  assert.equal(tms.points.length, 4);
-  assert.deepEqual([...tms.points], [
-    "Strongest established role in depression",
-    "Non-invasive, without sedation",
-    "Delivered through repeated clinic visits",
-    "Protocol selected following assessment",
-  ]);
-  assert.equal(tms.href, "/about-tms-treatment-on-psychiatric-illness/");
-  assert.equal(tms.linkLabel, "Learn more about TMS");
-
-  assert.equal(ketamine.eyebrow, "IM ketamine");
-  assert.equal(ketamine.title, "Rapid-acting treatment when depression has not lifted");
-  assert.match(ketamine.body, /improvement can begin within hours or days/);
-  assert.equal(ketamine.points.length, 4);
-  assert.deepEqual([...ketamine.points], [
-    "Can act more quickly than conventional antidepressants",
-    "Works through a different brain pathway",
-    "May help when several treatments have not worked",
-    "Individualized treatment with psychiatrist-led monitoring",
-  ]);
-  assert.equal(ketamine.href, "/ketamine-treatment-resistant-depression-nanaimo/");
-  assert.equal(ketamine.linkLabel, "Learn more about ketamine");
+test("Veterans treatment card describes TMS and links to the TMS page", () => {
+  assert.equal(VETERAN_TMS.eyebrow, "TMS");
+  assert.match(VETERAN_TMS.body, /sedation or anaesthesia is not required/);
+  assert.equal(VETERAN_TMS.href, "/about-tms-treatment-on-psychiatric-illness/");
+  assert.equal(VETERAN_TMS.linkLabel, "Learn more about TMS");
 });
 
 test("Veteran pathway is four shortened steps with shared-component icons", () => {
@@ -159,13 +133,8 @@ test("coverage copy never promises approval and keeps the official VAC page", ()
   const body = VETERAN_COVERAGE.body.join(" ");
   assert.match(body, /Coverage is not automatic/);
   assert.match(body, /written authorization must be confirmed before treatment begins/);
-  assert.deepEqual(
-    VETERAN_COVERAGE.options.map(({ treatment, status }) => [treatment, status]),
-    [
-      ["TMS", "May be authorized by VAC"],
-      ["IM ketamine", "Not included in the current VAC benefit schedule"],
-    ],
-  );
+  assert.equal(VETERAN_COVERAGE.treatment, "TMS");
+  assert.equal(VETERAN_COVERAGE.status, "May be authorized by VAC");
   assert.equal(VETERAN_COVERAGE.coordinationHeading, "Already working with a clinician or case manager?");
   assert.match(VETERAN_COVERAGE.coordination, /With the Veteran/);
   assert.equal(
@@ -180,7 +149,7 @@ test("Veterans FAQ retains the five referral and treatment questions in order", 
     [
       "Will NeuroLinks help obtain preauthorization?",
       "Do I need a physician referral?",
-      "Why might NeuroLinks recommend TMS first?",
+      "When might NeuroLinks recommend TMS?",
       "How frequently will I need to travel to Nanaimo?",
       "Can my VAC case manager, therapist or physician contact NeuroLinks?",
     ],
@@ -208,11 +177,11 @@ test("Veterans FAQ answers stay JSON-LD safe, concise and promise nothing", () =
 test("individual-situation answers say so instead of committing", () => {
   const byQuestion = new Map(VETERAN_FAQS.map((item) => [item.q, faqAnswerText(item.a)]));
   assert.match(
-    byQuestion.get("Why might NeuroLinks recommend TMS first?")!,
-    /sedation or dissociation/,
+    byQuestion.get("When might NeuroLinks recommend TMS?")!,
+    /sedation or anaesthesia/,
   );
   assert.match(
-    byQuestion.get("Why might NeuroLinks recommend TMS first?")!,
+    byQuestion.get("When might NeuroLinks recommend TMS?")!,
     /review your symptoms, previous treatments and preferences/,
   );
   assert.match(
@@ -227,7 +196,7 @@ test("individual-situation answers say so instead of committing", () => {
 
 test("final contact copy stays on-page and does not demand a treatment choice", () => {
   assert.equal(VETERAN_CONTACT.heading, "You do not have to determine the next step alone");
-  assert.match(VETERAN_CONTACT.body, /You do not need to decide whether TMS or ketamine is right for you/);
+  assert.match(VETERAN_CONTACT.body, /You do not need to decide whether TMS is right for you/);
   assert.equal("reassurance" in VETERAN_CONTACT, false);
   assert.equal(VETERAN_CONTACT.submitLabel, "Request a confidential reply");
 });

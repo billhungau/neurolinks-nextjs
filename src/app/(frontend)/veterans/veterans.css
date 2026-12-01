@@ -337,8 +337,8 @@
 }
 
 .vet-treatment-grid {
-  display: grid;
-  gap: 1.25rem;
+  max-width: 48rem;
+  margin-inline: auto;
   margin-top: 2.25rem;
 }
 
@@ -354,10 +354,6 @@
 .vet-treatment-card-head {
   padding: 1.45rem 1.45rem 1.25rem;
   background: linear-gradient(135deg, #edf2f0, #f7f5ee);
-}
-
-.vet-treatment-card--ketamine .vet-treatment-card-head {
-  background: linear-gradient(135deg, #f4ead1, #f8f4e9);
 }
 
 .vet-treatment-card-head .eyebrow {
@@ -411,10 +407,6 @@
   background: var(--vet-sage-deep);
 }
 
-.vet-treatment-card--ketamine .vet-treatment-points li::before {
-  background: var(--nl-yellow);
-}
-
 .vet-treatment-action {
   margin-top: auto;
   padding-top: 1.35rem;
@@ -424,13 +416,6 @@
   display: flex;
   justify-content: center;
   margin-top: 1.65rem;
-}
-
-@media (min-width: 900px) {
-  .vet-treatment-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.6rem;
-  }
 }
 
 /* Experience section reconnects the specialist page to the clinic brand. */
@@ -713,11 +698,6 @@
   max-width: 14ch;
 }
 
-.vet-coverage-matrix {
-  display: grid;
-  gap: 0.8rem;
-}
-
 .vet-coverage-option {
   position: relative;
   overflow: hidden;
@@ -737,10 +717,6 @@
   background: var(--vet-sage-deep);
 }
 
-.vet-coverage-option--not-covered::before {
-  background: #a9aaa8;
-}
-
 .vet-coverage-option h3 {
   color: var(--nl-navy);
   font-family: var(--font-display), "Source Serif 4", ui-serif, Georgia, serif;
@@ -754,10 +730,6 @@
   font-size: 0.88rem;
   font-weight: 720;
   line-height: 1.4;
-}
-
-.vet-coverage-option--not-covered .vet-coverage-status {
-  color: var(--nl-muted);
 }
 
 .vet-coverage-detail {
@@ -794,14 +766,6 @@
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     gap: 4.5rem;
     align-items: start;
-  }
-
-  .vet-coverage-matrix {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .vet-coverage-option {
-    min-height: 14rem;
   }
 }
 
