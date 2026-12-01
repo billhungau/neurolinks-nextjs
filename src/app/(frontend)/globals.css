@@ -1796,6 +1796,28 @@ h3,
   background: var(--nl-yellow);
 }
 
+@media (max-width: 479px) {
+  html:has(.nmda-subnav) {
+    --nl-subnav-height: 5.5rem;
+  }
+
+  .nmda-subnav .tms-subnav-inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding-inline: 0.5rem;
+    overflow-x: visible;
+  }
+
+  .nmda-subnav a {
+    justify-content: center;
+  }
+
+  .nmda-subnav a::after {
+    inset-inline: 0.5rem;
+  }
+}
+
 .tms-section {
   --nl-target-pad-top: 4.5rem;
   padding: 4.5rem 1.25rem;
@@ -2251,6 +2273,12 @@ h3,
     grid-template-columns: 1fr 1fr;
     gap: 3.5rem;
   }
+}
+
+.tms-condition-grid.nmda-condition-stack {
+  max-width: 44rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
 }
 
 .tms-condition-grid h3 {

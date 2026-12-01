@@ -6,7 +6,7 @@ import { productionUrl } from "./site.ts";
 const REQUIRED_TITLES: Record<string, string> = {
   "/": "TMS & NMDA Treatment in Nanaimo, BC | NeuroLinks",
   "/about-tms-treatment-on-psychiatric-illness/": "TMS Therapy in Nanaimo, Vancouver Island | NeuroLinks",
-  "/ketamine-treatment-resistant-depression-nanaimo/": "Ketamine Therapy in Nanaimo, BC | NeuroLinks",
+  "/ketamine-treatment-resistant-depression-nanaimo/": "NMDA Treatment in Nanaimo, BC | NeuroLinks",
   "/services-psychiatric-tms-ketamine-treatment/": "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
   "/veterans/": "TMS & Ketamine Treatment for Veterans in BC | NeuroLinks",
   "/psychiatrist-tms-nanaimo/": "Dr. Chi Hung Au & Our Team | NeuroLinks Nanaimo",

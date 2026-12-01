@@ -1,53 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
-import { TreatmentInsightsLinks } from "@/components/insights/TreatmentInsightsLinks";
 import { SiteChrome } from "@/components/SiteChrome";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Reveal } from "@/components/Reveal";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { TextLink } from "@/components/TextLink";
-import { TmsSectionNav } from "@/components/tms/TmsSectionNav";
-import { TmsVideo } from "@/components/tms/TmsVideo";
 import { TmsDisclosure } from "@/components/tms/TmsDisclosure";
-import { KETAMINE_FAQS } from "@/content/faqs";
+import { TmsSectionNav } from "@/components/tms/TmsSectionNav";
+import { NMDA_FAQS } from "@/content/faqs";
 import { MEDIA } from "@/lib/media";
 import { IMG_SIZES } from "@/lib/image-sizes";
 import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
-import { treatmentVideoSrc } from "@/lib/videos";
 
 export const metadata = pageMetadata({
-  title: "Ketamine Therapy in Nanaimo, BC | NeuroLinks",
+  title: "NMDA Treatment in Nanaimo, BC | NeuroLinks",
   description:
-    "Discover ketamine treatment at NeuroLinks, Nanaimo. Effective for depression, OCD, PTSD and anxiety when other treatments haven’t worked.",
+    "Learn what to expect from supervised in-clinic NMDA treatment in Nanaimo, BC, including psychiatric assessment, nurse monitoring and follow-up.",
   path: "/ketamine-treatment-resistant-depression-nanaimo/",
-  image: PAGE_OG_IMAGES.ketamine,
+  image: PAGE_OG_IMAGES.services,
 });
 
-const HERO_ALT = "Ketamine vial in a supervised treatment room at NeuroLinks";
-
-const KET_SECTIONS = [
+const TREATMENT_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "what-to-expect", label: "What to expect" },
   { id: "how-ketamine-works", label: "How it works" },
   { id: "conditions", label: "Conditions" },
-  { id: "safety", label: "Safety" },
   { id: "faqs", label: "FAQs" },
-] as const;
-
-const WHY_KETAMINE = [
-  {
-    title: "Potential for rapid relief",
-    body: "For some people, improvement may begin within hours or days—considerably faster than with conventional antidepressants.",
-  },
-  {
-    title: "An option when previous treatments haven’t helped",
-    body: "Ketamine may help people with depression who have not found sufficient relief from previous treatments.",
-  },
-  {
-    title: "Supported throughout treatment",
-    body: "An experienced registered nurse provides preparation, support and post-session reflection, with vital-sign monitoring and psychiatrist oversight.",
-  },
 ] as const;
 
 const SUPPORT = [
@@ -67,31 +46,16 @@ const SUPPORT = [
     index: "03",
     stage: "After treatment",
     title: "Make sense of the experience",
-    body: "After the session, your nurse helps you reflect on the experience, discuss any difficult feelings and consider what may be helpful in your daily life.",
+    body: "After the session, your nurse helps you reflect on the experience, discuss any difficult feelings and consider what may be helpful in your daily life. At follow-up, we review your progress and any side effects before deciding on next steps.",
   },
 ] as const;
 
-const PRINCIPAL = [
-  "Major depressive disorder",
-  "Treatment-resistant depression",
-  "Bipolar depression",
-] as const;
-
 const INDIVIDUAL = [
+  "Bipolar depression",
   "Post-traumatic stress disorder",
   "Anxiety disorders",
   "Obsessive-compulsive disorder",
   "Selected pain conditions",
-] as const;
-
-const SELECTION = [
-  "diagnosis and previous treatment",
-  "relevant medical and cardiovascular factors",
-  "current medications",
-  "substance-use considerations",
-  "pregnancy considerations where relevant",
-  "previous adverse reactions",
-  "ability to participate safely in treatment and follow-up",
 ] as const;
 
 function RippleMotif() {
@@ -113,26 +77,18 @@ function RippleMotif() {
   );
 }
 
-export default function KetaminePage() {
+export default function NmdaTreatmentPage() {
   return (
     <SiteChrome>
       <section id="ket-hero" className="ket-hero relative overflow-hidden bg-[var(--nl-navy)]">
         <div className="absolute inset-0">
           <Image
-            src={MEDIA.ketamineHeroMobile}
-            alt={HERO_ALT}
+            src={MEDIA.servicesBanner}
+            alt=""
             fill
             priority
             sizes={IMG_SIZES.fullBleed}
-            className="hero-photo object-cover object-top md:hidden"
-          />
-          <Image
-            src={MEDIA.ketamineHero}
-            alt={HERO_ALT}
-            fill
-            priority
-            sizes={IMG_SIZES.fullBleed}
-            className="hero-photo hidden object-cover object-center md:block"
+            className="hero-photo object-cover object-center"
           />
           <div className="hero-scrim pointer-events-none absolute inset-0 md:hidden" aria-hidden="true" />
           <div className="ket-hero-wash pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true" />
@@ -147,12 +103,12 @@ export default function KetaminePage() {
         </div>
         <div className="nl-wrap relative z-10 flex min-h-[clamp(500px,64svh,570px)] flex-col justify-end pt-20 pb-8 md:justify-center md:py-16">
           <div className="hero-intro max-w-[36rem]">
-            <h1 className="hero-enter font-serif text-[clamp(2.5rem,7vw,4.25rem)] font-semibold leading-[1.02] text-white">
-              Ketamine therapy
+            <h1 className="hero-enter font-serif text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.02] text-white">
+              Supervised NMDA <span className="hidden md:inline">Medication </span>Treatment
             </h1>
             <p className="hero-enter hero-enter-2 mt-4 max-w-[36ch] text-[0.975rem] leading-[1.55] text-white/90 md:mt-5 md:max-w-md md:text-[1.05rem] md:leading-[1.65]">
-              A rapid-acting treatment option for selected patients with difficult-to-treat
-              depression and related conditions.
+              In-clinic treatment in Nanaimo with registered nurse monitoring and psychiatrist
+              oversight.
             </p>
             <div className="hero-enter hero-enter-3 mt-7 flex flex-wrap gap-3">
               <ButtonLink
@@ -174,65 +130,22 @@ export default function KetaminePage() {
         </div>
       </section>
 
-      <TmsSectionNav sections={KET_SECTIONS} />
+      <TmsSectionNav sections={TREATMENT_SECTIONS} className="nmda-subnav" />
 
       <section id="overview" className="tms-section ket-ivory">
         <div className="tms-wrap">
-          <Reveal className="ket-overview-grid">
-            <div>
-              <h2 className="tms-h2">What is ketamine treatment?</h2>
-              <p className="tms-lede mt-4">
-                Ketamine was originally developed as an anesthetic and was later found to have
-                rapid antidepressant effects at much lower doses.
-              </p>
-              <h3 className="ket-why-heading">Why consider ketamine?</h3>
-              <ul className="ket-why">
-                {WHY_KETAMINE.map((item) => (
-                  <li key={item.title}>
-                    <h4>{item.title}</h4>
-                    <p>{item.body}</p>
-                  </li>
-                ))}
-              </ul>
-              <p className="ket-why-note">
-                The timing, degree and duration of benefit vary; some patients need several
-                treatments, and some do not respond.
-              </p>
-              <TmsDisclosure summary="Read more about the evidence">
-                <p>
-                  Published research has reported that{" "}
-                  <a
-                    href="https://www.sciencedirect.com/science/article/pii/S0022395620311468"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    a single dose of ketamine
-                  </a>{" "}
-                  can produce an antidepressant effect within a few hours, and that this effect
-                  may last up to a week for some people. A single dose is not a complete treatment
-                  course; multiple treatments are typically considered when ketamine is
-                  recommended.
-                </p>
-                <p>
-                  Ketamine has also been studied across{" "}
-                  <a
-                    href="https://www.cambridge.org/core/journals/bjpsych-open/article/ketamine-for-the-treatment-of-mental-health-and-substance-use-disorders-comprehensive-systematic-review/36E261BFA62CDA6459B88F7777415FDA"
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    several psychiatric conditions
-                  </a>
-                  , including major depressive disorder, bipolar depression, obsessive-compulsive
-                  disorder, anxiety disorders and post-traumatic stress disorder. Evidence,
-                  regulatory status and suitability differ by condition.
-                </p>
-              </TmsDisclosure>
-            </div>
-            <TmsVideo
-              src={treatmentVideoSrc("ketamine")}
-              poster={MEDIA.ketPoster}
-              label="Ketamine introduction video"
-            />
+          <Reveal>
+            <h2 className="tms-h2">What is supervised in-clinic treatment?</h2>
+            <p className="tms-lede mt-4">
+              If depression symptoms have persisted despite previous treatment, a psychiatric
+              assessment can help clarify your options. Your psychiatrist reviews what you have
+              tried and discusses whether supervised treatment or another option may be appropriate.
+            </p>
+            <p className="tms-lede mt-4">
+              When supervised treatment is recommended, your psychiatrist explains what it involves,
+              the potential benefits and risks, and the alternatives before you decide whether to
+              proceed.
+            </p>
           </Reveal>
         </div>
       </section>
@@ -241,14 +154,14 @@ export default function KetaminePage() {
         <div className="tms-wrap">
           <Reveal>
             <h2 className="tms-h2">Support before, during and after every session</h2>
-            <p className="tms-lede mt-4">
-              An experienced registered nurse helps you prepare for each treatment, supports you
-              throughout the experience and helps you reflect afterward. Your vital signs are
-              monitored alongside your comfort and wellbeing.
+            <p id="safety" className="tms-lede mt-4">
+              Before treatment, your psychiatrist reviews your medical history, current medications
+              and previous treatments. They explain potential side effects and alternatives so you
+              can decide whether to proceed.
             </p>
             <p className="ket-admin">
-              Ketamine is administered intramuscularly by a registered nurse under the supervision
-              of a psychiatrist.
+              The medication is given by injection at the clinic by a registered nurse under
+              psychiatrist supervision.
             </p>
             <div className="ket-support-block">
               <div className="ket-support-rule" aria-hidden="true" />
@@ -272,27 +185,26 @@ export default function KetaminePage() {
           <Reveal className="ket-mech">
             <div className="relative">
               <RippleMotif />
-              <h2 className="tms-h2">How ketamine works</h2>
+              <h2 className="tms-h2">How NMDA treatment works</h2>
               <p className="tms-lede mt-4">
-                Ketamine’s therapeutic effects are thought to involve changes in glutamate
-                signalling and neuroplasticity. Its precise antidepressant mechanisms remain an
-                active area of research.
+                The medication acts on NMDA receptors. Its effects on mood are thought to involve
+                changes in glutamate signalling and neuroplasticity. The precise antidepressant
+                mechanism remains an active area of research.
               </p>
             </div>
             <TmsDisclosure summary="Read more about proposed mechanisms">
               <ul>
                 <li>
-                  Unlike conventional antidepressants, which often take weeks to have an effect,
-                  ketamine may act quickly—often within days—by temporarily changing how NMDA
-                  receptors work. These receptors help control communication between brain cells.
+                  The medication temporarily blocks NMDA receptors. These receptors help regulate
+                  communication between brain cells.
                 </li>
                 <li>
-                  Ketamine may increase glutamatergic transmission. Glutamate is involved in
-                  communication between brain cells; when those pathways function more
-                  effectively, the brain may form new connections that can be relevant to mood.
+                  The medication may affect signalling through glutamate, a chemical that helps brain
+                  cells communicate. Researchers are studying how changes in this signalling may
+                  affect mood.
                 </li>
                 <li>
-                  Ketamine may also influence{" "}
+                  Researchers are also studying possible effects on{" "}
                   <a
                     href="https://www.nature.com/articles/s41398-023-02451-0"
                     rel="noopener noreferrer"
@@ -312,17 +224,17 @@ export default function KetaminePage() {
       <section id="conditions" className="tms-section tms-mist">
         <div className="tms-wrap">
           <Reveal>
-            <h2 className="tms-h2">Conditions considered for ketamine treatment</h2>
+            <h2 className="tms-h2">Conditions considered for NMDA treatment</h2>
             <p className="tms-lede mt-4">
-              The evidence, regulatory status and suitability of ketamine differ by condition.
+              The evidence and regulatory status vary by condition. Your psychiatrist reviews your
+              diagnosis and treatment history to determine whether supervised in-clinic treatment
+              may be appropriate for you.
             </p>
-            <div className="tms-condition-grid">
+            <div className="tms-condition-grid nmda-condition-stack">
               <div>
                 <h3>Principal clinical focus</h3>
                 <ul>
-                  {PRINCIPAL.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
+                  <li>Treatment-resistant depression</li>
                 </ul>
               </div>
               <div>
@@ -332,38 +244,6 @@ export default function KetaminePage() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section id="safety" className="tms-section bg-white">
-        <div className="tms-wrap">
-          <Reveal>
-            <h2 className="tms-h2">Careful selection and monitored treatment</h2>
-            <div className="ket-safety">
-              <div>
-                <h3>Careful patient selection</h3>
-                <p>
-                  Suitability is assessed individually before treatment is recommended. A
-                  psychiatrist reviews your diagnosis, previous treatments, medical history and
-                  relevant safety considerations, then determines whether ketamine may be
-                  appropriate.
-                </p>
-                <ul>
-                  {SELECTION.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Monitored treatment</h3>
-                <p>
-                  Treatment occurs in a controlled clinical setting. Response and tolerability
-                  are monitored. Temporary psychological and physical effects can occur, and the
-                  treatment plan may be adjusted according to clinical response.
-                </p>
               </div>
             </div>
           </Reveal>
@@ -381,11 +261,10 @@ export default function KetaminePage() {
       <section className="tms-section tms-navy tms-assess">
         <div className="tms-wrap">
           <Reveal>
-            <h2 className="tms-h2">Is ketamine treatment appropriate for you?</h2>
+            <h2 className="tms-h2">Discuss your treatment options</h2>
             <p className="tms-lede tms-lede-on-dark mt-4">
-              Ketamine is not appropriate for everyone. A psychiatric assessment considers your
-              symptoms, treatment history, medical factors and individual goals before treatment
-              is recommended.
+              Our team can explain how to arrange a psychiatric assessment and what information
+              to bring about your previous treatments.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/contact/" variant="accent">
@@ -396,17 +275,14 @@ export default function KetaminePage() {
         </div>
       </section>
 
-      <TreatmentInsightsLinks slugs={["ketamine-treatment-depression-benefits-risks-what-to-expect"]} />
-
       <section id="faqs" className="tms-section bg-white">
         <div className="tms-wrap">
-          <FaqJsonLd items={KETAMINE_FAQS} />
+          <FaqJsonLd items={NMDA_FAQS} />
           <div className="tms-faq-layout">
             <div className="tms-faq-intro">
               <h2 className="tms-h2">Frequently asked questions</h2>
               <p className="tms-lede mt-4">
-                Answers to common questions about ketamine treatment, including onset, safety,
-                administration and how it compares with TMS.
+                Answers about effectiveness, side effects, treatment visits and how this option compares with TMS.
               </p>
               <p className="mt-6">
                 <Link href="/contact/" className="tms-text-link">
@@ -414,7 +290,7 @@ export default function KetaminePage() {
                 </Link>
               </p>
             </div>
-            <FaqAccordion items={KETAMINE_FAQS} variant="editorial" />
+            <FaqAccordion items={NMDA_FAQS} variant="editorial" />
           </div>
         </div>
       </section>
