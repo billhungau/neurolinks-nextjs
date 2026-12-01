@@ -14,16 +14,16 @@ import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "TMS & Supervised NMDA Medication Treatment in Nanaimo, BC | NeuroLinks Clinic",
+  title: "TMS & NMDA Treatment in Nanaimo, BC | NeuroLinks Clinic",
   description:
-    "Psychiatrist-led TMS and supervised nmda medication treatment in Nanaimo, BC for depression and other complex mental health conditions, with individualized assessment and monitoring.",
+    "Psychiatrist-led TMS and supervised NMDA treatment in Nanaimo, BC for depression and other complex mental health conditions, with individualized assessment and monitoring.",
   path: "/",
   image: PAGE_OG_IMAGES.home,
 });
 
 const TRUST = [
   "Psychiatrist-led care",
-  "TMS and supervised nmda medication treatment options",
+  "TMS and supervised medication options",
   "MSP-covered assessment",
 ] as const;
 
@@ -31,7 +31,7 @@ const WHY = [
   {
     index: "01",
     title: "More options, care tailored to you",
-    body: "NeuroLinks offers TMS and supervised NMDA medication treatment. We consider your treatment history, current symptoms, needs and preferences to recommend an individualized approach.",
+    body: "We consider your treatment history, current symptoms, needs and preferences to recommend an individualized approach.",
   },
   {
     index: "02",
@@ -61,7 +61,7 @@ const FORWARD = [
   {
     index: "03",
     title: "Receive care tailored to you",
-    body: "After the assessment, we explain options suited to your needs, including TMS, supervised NMDA medication treatment, other medication options, bright light therapy or another approach.",
+    body: "After the assessment, we explain options suited to your needs, including TMS, supervised NMDA treatment, other medication options, bright light therapy or another approach.",
     icon: "path",
   },
   {
@@ -119,7 +119,7 @@ complex mental
 challenges`}
             </h1>
             <p className="hero-enter hero-enter-2 home-hero-lede">
-              <span>Psychiatrist-led TMS and supervised nmda medication treatment in Nanaimo, serving Vancouver Island.</span>
+              <span>Psychiatrist-led TMS and supervised NMDA treatment in Nanaimo, serving Vancouver Island.</span>
               <span>Care tailored to your needs.</span>
             </p>
             <div className="hero-enter hero-enter-3 home-hero-actions">
@@ -154,7 +154,7 @@ challenges`}
             </h2>
             <p className="prose-measure mt-4 leading-relaxed text-[var(--nl-muted)]">
               We tailor care to your needs, drawing on options including medication, bright light
-              therapy, TMS and supervised nmda medication treatment.
+              therapy, and the in-clinic treatments below.
             </p>
           </Reveal>
           <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-stretch">
@@ -226,7 +226,7 @@ challenges`}
                     </p>
                   </div>
                   <TextLink href="/ketamine-treatment-resistant-depression-nanaimo/">
-                    Learn about supervised NMDA medication treatment
+                    Learn about this treatment
                   </TextLink>
                 </div>
               </article>
@@ -263,8 +263,8 @@ challenges`}
             </h2>
             <p className="mt-4 max-w-[34rem] leading-relaxed text-[var(--nl-muted)]">
               Depression, anxiety and trauma-related symptoms can persist even after years of
-              medication and therapy. NeuroLinks provides psychiatrist-led TMS and supervised NMDA
-              medication treatment and has experience supporting Veterans through the VAC authorization
+              medication and therapy. NeuroLinks provides psychiatrist-led care and has experience
+              supporting Veterans through the VAC authorization
               process.
             </p>
             <div className="mt-5">
@@ -324,7 +324,7 @@ challenges`}
                 <div>
                   <dt>Treatment coverage</dt>
                   <dd>
-                    TMS and supervised NMDA medication treatment are not generally covered by MSP. Selected
+                    TMS and supervised NMDA treatment are not generally covered by MSP. Selected
                     third-party programs, including Veterans Affairs Canada and workers&apos;
                     compensation programs such as WorkSafeBC, may provide coverage in eligible
                     cases.
@@ -362,8 +362,8 @@ challenges`}
                 The people providing care
               </h2>
               <p className="mt-4 leading-relaxed text-[var(--nl-muted)]">
-                At NeuroLinks, our psychiatrist and treatment team work together to provide TMS and
-                supervised NMDA medication treatment, with attention to your comfort, progress and individual needs.
+                At NeuroLinks, our psychiatrist and treatment team work together to provide care,
+                with attention to your comfort, progress and individual needs.
               </p>
               <div className="mt-5">
                 <TextLink href="/psychiatrist-tms-nanaimo/">Meet the team</TextLink>
@@ -400,7 +400,7 @@ challenges`}
       </section>
 
       <CtaBand
-        title="Not sure whether TMS or supervised NMDA medication treatment may be appropriate?"
+        title="Not sure which treatment might be right for you?"
         body="Our team can explain the assessment process and referral requirements."
         href="/contact/"
         label="Request an assessment"

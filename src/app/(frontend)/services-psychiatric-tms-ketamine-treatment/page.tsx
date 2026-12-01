@@ -14,7 +14,7 @@ import "./services-refinements.css";
 export const metadata = pageMetadata({
   title: "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
   description:
-    "NeuroLinks Clinic in Nanaimo, BC specializes in psychiatric assessment, TMS and supervised NMDA medication treatment.",
+    "NeuroLinks Clinic in Nanaimo, BC specializes in psychiatric assessment, TMS and supervised NMDA treatment.",
   path: "/services-psychiatric-tms-ketamine-treatment/",
   image: PAGE_OG_IMAGES.services,
 });
@@ -26,7 +26,7 @@ const SVC_SECTIONS = [
   { id: "assessment", label: "Initial assessment" },
   { id: "psychometric", label: "Psychometric assessment" },
   { id: "tms", label: "TMS" },
-  { id: "ketamine", label: "Supervised NMDA Medication Treatment" },
+  { id: "ketamine", label: "NMDA Treatment" },
   { id: "coverage", label: "Coverage" },
 ] as const;
 
@@ -49,8 +49,8 @@ const PATHWAY = [
   {
     index: "04",
     title: "Begin treatment",
-    body: "TMS or supervised nmda medication treatment may be recommended when appropriate.",
-    options: ["TMS", "Supervised NMDA Medication Treatment"],
+    body: "If a treatment is recommended, we explain what it involves before you begin.",
+    options: ["TMS", "NMDA Treatment"],
   },
   {
     index: "05",
@@ -62,7 +62,7 @@ const PATHWAY = [
 const ASSESSMENT_MARKERS = [
   "Diagnosis and treatment history",
   "Individual clinical needs",
-  "Potential options including TMS and supervised nmda medication treatment",
+  "Review of suitable treatment options",
 ] as const;
 
 const MEASURE = ["Baseline", "During treatment", "Follow-up"] as const;
@@ -141,7 +141,7 @@ const KETAMINE_GROUPS = [
     title: "Treatment schedule",
     body: (
       <>
-        Supervised NMDA Medication Treatment is typically given <strong>2 days a week</strong>, over{" "}
+        Appointments are typically scheduled <strong>2 days a week</strong>, over{" "}
         <strong>3 weeks</strong>.
       </>
     ),
@@ -174,7 +174,7 @@ const COVERAGE = [
   },
   {
     title: "Veterans Affairs Canada and Medavie Blue Cross",
-    body: "Veterans Affairs Canada may authorize TMS in eligible cases. Supervised NMDA medication treatment is not included in the current VAC benefit schedule. Where coverage is available, written authorization from VAC and Medavie Blue Cross is required before treatment begins.",
+    body: "Veterans Affairs Canada may authorize TMS in eligible cases. Supervised NMDA treatment is not included in the current VAC benefit schedule. Where coverage is available, written authorization from VAC and Medavie Blue Cross is required before treatment begins.",
   },
   {
     title: "WorkSafeBC",
@@ -308,8 +308,7 @@ export default function ServicesPage() {
               <p className="tms-lede mt-4">
                 Living with a mental health condition can feel isolating and discouraging. You
                 are not alone. A NeuroLinks psychiatrist can review your diagnosis and treatment
-                history and discuss appropriate options, which may include TMS or supervised nmda medication treatment when
-                clinically suitable.
+                history and discuss which options may be suitable.
               </p>
               <ul className="tms-facts">
                 {ASSESSMENT_MARKERS.map((item) => (
@@ -411,7 +410,7 @@ export default function ServicesPage() {
                     href="/ketamine-treatment-resistant-depression-nanaimo/"
                     className="tms-text-link"
                   >
-                    Learn more about supervised NMDA medication treatment
+                    Learn about this treatment
                   </Link>
                 </p>
               </div>
@@ -438,7 +437,7 @@ export default function ServicesPage() {
             <p className="tms-lede mt-4">
               Our mission is to improve the mental well-being and functioning of as many
               patients as possible by delivering safe and effective therapies. However, TMS and
-              supervised NMDA medication treatment are not covered by the Medical Services Plan (MSP).
+              supervised NMDA treatment are not covered by the Medical Services Plan (MSP).
               NeuroLinks would like to increase the coverage of these therapies in the following
               ways:
             </p>
@@ -459,8 +458,7 @@ export default function ServicesPage() {
           <Reveal>
             <h2 className="tms-h2">Ready to explore your treatment options?</h2>
             <p className="tms-lede tms-lede-on-dark mt-4">
-              Contact NeuroLinks to learn more about psychiatric assessment, TMS and supervised NMDA
-              medication treatment.
+              Contact NeuroLinks to learn more about psychiatric assessment and treatment options.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/contact/" variant="accent">

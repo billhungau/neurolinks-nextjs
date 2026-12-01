@@ -4,7 +4,7 @@ import { PAGE_MANIFEST, SITEMAP_ROUTES } from "../content/manifest.ts";
 import { productionUrl } from "./site.ts";
 
 const REQUIRED_TITLES: Record<string, string> = {
-  "/": "TMS & Supervised NMDA Medication Treatment in Nanaimo, BC | NeuroLinks",
+  "/": "TMS & NMDA Treatment in Nanaimo, BC | NeuroLinks",
   "/about-tms-treatment-on-psychiatric-illness/": "TMS Therapy in Nanaimo, Vancouver Island | NeuroLinks",
   "/ketamine-treatment-resistant-depression-nanaimo/": "Ketamine Therapy in Nanaimo, BC | NeuroLinks",
   "/services-psychiatric-tms-ketamine-treatment/": "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",

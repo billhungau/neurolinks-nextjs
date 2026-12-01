@@ -13,9 +13,9 @@ export const PAGE_MANIFEST = [
     wpId: 1318,
     route: "/",
     title: "Transcranial Magnetic Stimulation (TMS) and Supervised NMDA Medication Treatment in Nanaimo, BC – NeuroLinks",
-    seoTitle: "TMS & Supervised NMDA Medication Treatment in Nanaimo, BC | NeuroLinks",
+    seoTitle: "TMS & NMDA Treatment in Nanaimo, BC | NeuroLinks",
     seoDescription:
-      "NeuroLinks Clinic in Nanaimo, BC offers psychiatric assessment, TMS and supervised NMDA medication treatment.",
+      "NeuroLinks Clinic in Nanaimo, BC offers psychiatric assessment, TMS and supervised NMDA treatment.",
     inSitemap: true,
   },
   {
@@ -42,7 +42,7 @@ export const PAGE_MANIFEST = [
     title: "Services",
     seoTitle: "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
     seoDescription:
-      "NeuroLinks Clinic in Nanaimo, BC specializes in psychiatric assessment, TMS and supervised NMDA medication treatment.",
+      "NeuroLinks Clinic in Nanaimo, BC specializes in psychiatric assessment, TMS and supervised NMDA treatment.",
     inSitemap: true,
   },
   {

@@ -50,7 +50,7 @@ test("homepage treatment cards keep the published wording and destinations", () 
     /It is administered through intramuscular and subcutaneous injections in a controlled clinical setting with medical supervision/,
   );
   assert.match(treatment, /Discover how TMS could help/);
-  assert.match(treatment, /Learn about supervised NMDA medication treatment/);
+  assert.match(treatment, /Learn about this treatment/);
   assert.match(treatment, /More about our service/);
   assert.match(homePage, /href="\/about-tms-treatment-on-psychiatric-illness\/"/);
   assert.match(homePage, /href="\/ketamine-treatment-resistant-depression-nanaimo\/"/);
@@ -84,7 +84,7 @@ test("homepage care pathway uses the supplied forward copy and contact CTA", () 
   assert.match(pathway, /Keep moving forward/);
   assert.match(pathway, /We will answer your questions and explain how an assessment can be arranged/);
   assert.match(pathway, /Questionnaires may help complete the picture/);
-  assert.match(pathway, /options suited to your needs, including TMS, supervised NMDA medication treatment, other medication options, bright light therapy/);
+  assert.match(pathway, /options suited to your needs, including TMS, supervised NMDA treatment, other medication options, bright light therapy/);
   assert.match(pathway, /If progress is uneven, we follow up and consider the next steps with you/);
   assert.equal(pathway.includes("We will answer your initial questions"), false);
   assert.equal(pathway.includes("bright-light therapy"), false);
