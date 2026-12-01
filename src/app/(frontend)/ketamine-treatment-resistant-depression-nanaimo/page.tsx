@@ -104,7 +104,7 @@ export default function NmdaTreatmentPage() {
         <div className="nl-wrap relative z-10 flex min-h-[clamp(500px,64svh,570px)] flex-col justify-end pt-20 pb-8 md:justify-center md:py-16">
           <div className="hero-intro max-w-[36rem]">
             <h1 className="hero-enter font-serif text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.02] text-white">
-              Supervised NMDA Medication Treatment
+              Supervised NMDA <span className="hidden md:inline">Medication </span>Treatment
             </h1>
             <p className="hero-enter hero-enter-2 mt-4 max-w-[36ch] text-[0.975rem] leading-[1.55] text-white/90 md:mt-5 md:max-w-md md:text-[1.05rem] md:leading-[1.65]">
               In-clinic treatment in Nanaimo with registered nurse monitoring and psychiatrist
@@ -130,7 +130,7 @@ export default function NmdaTreatmentPage() {
         </div>
       </section>
 
-      <TmsSectionNav sections={TREATMENT_SECTIONS} />
+      <TmsSectionNav sections={TREATMENT_SECTIONS} className="nmda-subnav" />
 
       <section id="overview" className="tms-section ket-ivory">
         <div className="tms-wrap">

@@ -15,8 +15,10 @@ export const TMS_SECTIONS: SectionLink[] = [
 
 export function TmsSectionNav({
   sections = TMS_SECTIONS,
+  className,
 }: {
   sections?: readonly SectionLink[];
+  className?: string;
 }) {
   const [active, setActive] = useState<string>(sections[0]?.id ?? "");
 
@@ -53,7 +55,7 @@ export function TmsSectionNav({
   }, [sections]);
 
   return (
-    <nav className="tms-subnav" aria-label="On this page">
+    <nav className={className ? `tms-subnav ${className}` : "tms-subnav"} aria-label="On this page">
       <div className="tms-subnav-inner">
         {sections.map((section) => (
           <a
