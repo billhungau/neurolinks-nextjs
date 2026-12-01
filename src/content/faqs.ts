@@ -323,10 +323,8 @@ export const NMDA_FAQS: FaqItem[] = [
   {
     q: "How is the medication administered?",
     a: answer(
-      "NeuroLinks offers intramuscular injections, which deliver the medication into a muscle. A registered nurse gives the injection in clinic under psychiatrist supervision and monitors you during the visit and recovery. The initial course is typically scheduled twice weekly over 3 weeks. Research has evaluated ",
-      ["intramuscular", "https://link.springer.com/article/10.1186/s12888-022-04268-5"],
-      " and ",
-      ["subcutaneous injections", "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full"],
+      "At NeuroLinks, the medication is given only by intramuscular injection, into a muscle. A registered nurse gives the injection in clinic under psychiatrist supervision and monitors you during the visit and recovery. The initial course is typically scheduled twice weekly over 3 weeks. See the study of ",
+      ["intramuscular injections", "https://link.springer.com/article/10.1186/s12888-022-04268-5"],
       ". Your psychiatrist will explain your treatment schedule, and the clinic will review recovery and transportation instructions before your first visit.",
     ),
   },

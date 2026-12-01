@@ -61,9 +61,7 @@ export const LANDING_COVERAGE = [
 /**
  * Card bodies reuse approved TMS and ketamine wording. The bold benefits
  * are requested landing-only claims pending clinical/evidence approval.
- * Injection route is omitted: the homepage says intramuscular and
- * subcutaneous, the ketamine page says intramuscularly or subcutaneously,
- * and the landing FAQ says intramuscular only.
+ * The landing FAQ describes the intramuscular route.
  */
 export const LANDING_TREATMENTS = [
   {

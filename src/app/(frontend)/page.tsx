@@ -221,8 +221,8 @@ challenges`}
                       <strong>considerably faster than conventional antidepressants</strong>.
                     </p>
                     <p className="tx-feature-support">
-                      It is administered through intramuscular and subcutaneous injections in a
-                      controlled clinical setting with medical supervision.
+                      It is administered by intramuscular injection in a controlled clinical setting
+                      with medical supervision.
                     </p>
                   </div>
                   <TextLink href="/ketamine-treatment-resistant-depression-nanaimo/">

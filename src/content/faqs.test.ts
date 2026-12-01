@@ -119,13 +119,8 @@ const NMDA_EXPECTED = [
   },
   {
     q: "How is the medication administered?",
-    value: "intramuscular",
+    value: "intramuscular injections",
     href: "https://link.springer.com/article/10.1186/s12888-022-04268-5",
-  },
-  {
-    q: "How is the medication administered?",
-    value: "subcutaneous injections",
-    href: "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full",
   },
   {
     q: "What are the risks and side effects?",
@@ -187,10 +182,10 @@ test("TMS FAQ questions remain the published set", () => {
   );
 });
 
-test("NMDA FAQ retains 10 questions and 12 evidence links", () => {
+test("NMDA FAQ retains 10 questions and 11 evidence links", () => {
   assert.equal(NMDA_FAQS.length, 10);
   const links = collectFaqEvidenceLinks(NMDA_FAQS);
-  assert.equal(links.length, 12);
+  assert.equal(links.length, 11);
   assert.deepEqual(
     links.map((link) => ({ value: link.value, href: link.href })),
     NMDA_EXPECTED.map(({ value, href }) => ({ value, href })),
@@ -286,10 +281,11 @@ test("FAQ plain text is available for JSON-LD and never stringifies as objects",
   assert.equal(ect.includes("usually 20-30 sessions"), false);
 });
 
-test("NMDA induction schedule is twice weekly over 3 weeks", () => {
+test("NMDA administration uses only intramuscular injections and keeps the induction schedule", () => {
   const item = NMDA_FAQS.find((faq) => faq.q === "How is the medication administered?");
   assert.ok(item);
   const text = faqAnswerText(item.a);
+  assert.match(text, /only by intramuscular injection/);
   assert.match(text, /twice weekly over 3 weeks/);
   assert.equal(text.includes("twice weekly over 4 weeks"), false);
   const results = NMDA_FAQS.find(
