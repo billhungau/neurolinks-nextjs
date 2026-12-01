@@ -307,27 +307,27 @@ export const NMDA_FAQS: FaqItem[] = [
       ["treatment-resistant depression", "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037"],
       " and ",
       ["chronic PTSD", "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2020.20050596"],
-      ". The evidence varies by condition and route of administration. Research has also examined ",
+      ". In depression studies, a response commonly means that the score on a symptom scale has fallen by at least half. Patients may notice a smaller improvement, and some do not improve. The evidence varies by condition and route of administration. Research has also examined ",
       ["repeated treatment", "https://www.sciencedirect.com/science/article/abs/pii/S0165032720327026"],
-      ". Your psychiatrist can explain which findings are relevant to your situation.",
+      ". Findings from IV studies cannot tell us how likely an individual is to respond to an injection in clinic.",
     ),
   },
   {
     q: "When might I notice a change?",
     a: answer(
-      "The timing and duration of any improvement vary. An ",
+      "Some people notice changes early in the course, while others notice little or no change. An ",
       ["IV study with treatment for up to four weeks", "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037"],
-      " used a different route from the in-clinic injections described here. Your team reviews symptoms and side effects over time.",
+      " used a different route from the in-clinic injections described here. During the course, your team asks about changes in mood, sleep, daily functioning and side effects to help you and your psychiatrist decide whether to continue.",
     ),
   },
   {
     q: "How is the medication administered?",
     a: answer(
-      "A registered nurse gives the medication by injection in clinic under psychiatrist supervision. The initial course is typically scheduled twice weekly over 3 weeks. Research has evaluated ",
+      "NeuroLinks offers intramuscular injections, which deliver the medication into a muscle. A registered nurse gives the injection in clinic under psychiatrist supervision and monitors you during the visit and recovery. The initial course is typically scheduled twice weekly over 3 weeks. Research has evaluated ",
       ["intramuscular", "https://link.springer.com/article/10.1186/s12888-022-04268-5"],
       " and ",
       ["subcutaneous injections", "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full"],
-      ". Your psychiatrist will explain the route and schedule proposed for you.",
+      ". Your psychiatrist will explain your treatment schedule, and the clinic will review recovery and transportation instructions before your first visit.",
     ),
   },
   {
@@ -372,11 +372,19 @@ export const NMDA_FAQS: FaqItem[] = [
   },
   {
     q: "How do I choose between NMDA treatment and TMS?",
-    a: answer(
-      "They differ in how they’re delivered, what a visit involves and their ",
-      ["short-term side effects", "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(22)00317-0/abstract"],
-      ". Your psychiatrist can review the evidence for each option and discuss how it fits your treatment history, health and preferences.",
-    ),
+    a: [
+      para(
+        "TMS uses magnetic pulses delivered through a coil placed against the scalp. A standard course usually involves visits on weekdays over several weeks, and most patients can return to their usual activities after each session.",
+      ),
+      para(
+        "Supervised NMDA treatment involves an injection and a period of monitoring and recovery in clinic. The initial course typically involves two visits a week for three weeks. Plan for a ride home and follow the clinic’s instructions about when you can resume driving.",
+      ),
+      para(
+        "The options have different ",
+        ["short-term side effects", "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(22)00317-0/abstract"],
+        ". Your psychiatrist can help you weigh those differences, your previous treatment response and how each schedule would fit around work, travel or other commitments.",
+      ),
+    ],
   },
 ];
 
