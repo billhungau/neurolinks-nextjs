@@ -28,7 +28,7 @@ import {
   VETERAN_PATHWAY_INTRO,
   VETERAN_TREATMENT_CTA,
   VETERAN_TREATMENT_INTRO,
-  VETERAN_TREATMENTS,
+  VETERAN_TMS,
   VETERAN_TRUST,
 } from "@/content/veterans";
 import { MEDIA } from "@/lib/media";
@@ -52,7 +52,7 @@ const HERO_ALT =
 
 const VETERAN_SECTIONS = [
   { id: "impact-of-service", label: "Overview" },
-  { id: "treatment-options", label: "Treatment options" },
+  { id: "treatment-options", label: "TMS treatment" },
   { id: "experience", label: "Our approach" },
   { id: "veteran-pathway", label: "How care works" },
   { id: "coverage", label: "VAC coverage" },
@@ -69,8 +69,8 @@ const APPROACH_POINTS = [
     body: "Assessment and treatment planning led by a psychiatrist.",
   },
   {
-    title: "More than one treatment option",
-    body: "TMS and IM ketamine are available when clinically appropriate.",
+    title: "TMS when clinically appropriate",
+    body: "Your psychiatrist reviews whether TMS may be suitable for you.",
   },
 ] as const;
 
@@ -157,35 +157,30 @@ export default function VeteransPage() {
         <section id="treatment-options" className="vet-treatment-section vet-anchor-target">
           <div className="tms-wrap">
             <Reveal>
-              <Eyebrow>Specialist treatment options</Eyebrow>
+              <Eyebrow>Specialist treatment</Eyebrow>
               <h2 className="tms-h2 mt-3">
-                Specialist options when standard care has not helped enough
+                TMS when standard care has not helped enough
               </h2>
               <p className="tms-lede mt-4">{VETERAN_TREATMENT_INTRO}</p>
             </Reveal>
             <Reveal className="vet-treatment-grid">
-              {VETERAN_TREATMENTS.map((treatment) => (
-                <article
-                  key={treatment.key}
-                  className={`vet-treatment-card vet-treatment-card--${treatment.key}`}
-                >
-                  <div className="vet-treatment-card-head">
-                    <Eyebrow>{treatment.eyebrow}</Eyebrow>
-                    <h3>{treatment.title}</h3>
+              <article className="vet-treatment-card">
+                <div className="vet-treatment-card-head">
+                  <Eyebrow>{VETERAN_TMS.eyebrow}</Eyebrow>
+                  <h3>{VETERAN_TMS.title}</h3>
+                </div>
+                <div className="vet-treatment-card-body">
+                  <p>{VETERAN_TMS.body}</p>
+                  <ul className="vet-treatment-points">
+                    {VETERAN_TMS.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <div className="vet-treatment-action">
+                    <TextLink href={VETERAN_TMS.href}>{VETERAN_TMS.linkLabel}</TextLink>
                   </div>
-                  <div className="vet-treatment-card-body">
-                    <p>{treatment.body}</p>
-                    <ul className="vet-treatment-points">
-                      {treatment.points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                    <div className="vet-treatment-action">
-                      <TextLink href={treatment.href}>{treatment.linkLabel}</TextLink>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                </div>
+              </article>
             </Reveal>
             <div className="vet-treatment-foot">
               <ButtonLink href={VETERAN_TREATMENT_CTA.href} variant="accent">
@@ -275,18 +270,12 @@ export default function VeteransPage() {
               </div>
 
               <div>
-                <div className="vet-coverage-matrix" aria-label="VAC treatment coverage overview">
-                  {VETERAN_COVERAGE.options.map((option) => (
-                    <article
-                      key={option.treatment}
-                      className={`vet-coverage-option vet-coverage-option--${option.tone}`}
-                    >
-                      <h3>{option.treatment}</h3>
-                      <p className="vet-coverage-status">{option.status}</p>
-                      <p className="vet-coverage-detail">{option.detail}</p>
-                    </article>
-                  ))}
-                </div>
+                <article className="vet-coverage-option">
+                  <h3>{VETERAN_COVERAGE.treatment}</h3>
+                  <p className="vet-coverage-status">{VETERAN_COVERAGE.status}</p>
+                  <p className="vet-coverage-detail">{VETERAN_COVERAGE.detail}</p>
+                </article>
+
                 <div className="vet-coverage-body">
                   {VETERAN_COVERAGE.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>

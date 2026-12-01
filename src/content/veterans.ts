@@ -7,7 +7,7 @@ export const VAC_MENTAL_HEALTH_BENEFITS_URL =
 export const VETERAN_TRUST = [
   "Psychiatrist-led care",
   "Experience treating Veterans",
-  "TMS and IM ketamine",
+  "TMS treatment",
   "VAC authorization support",
 ] as const;
 
@@ -53,47 +53,21 @@ export const VETERAN_CONDITIONS = [
 export const VETERAN_CONDITIONS_INTRO =
   "Depression, anxiety and trauma-related symptoms frequently overlap. Assessment should reflect the complete clinical picture rather than treating each symptom in isolation.";
 
-export type VeteranTreatment = {
-  key: "tms" | "ketamine";
-  eyebrow: string;
-  title: string;
-  body: string;
-  points: readonly string[];
-  linkLabel: string;
-  href: string;
-};
-
-export const VETERAN_TREATMENTS = [
-  {
-    key: "tms",
-    eyebrow: "TMS",
-    title: "Non-invasive treatment that works differently from medication",
-    body: "TMS uses focused magnetic pulses to influence brain networks involved in mood regulation. Patients remain awake, and sedation or anaesthesia is not required.",
-    points: [
-      "Strongest established role in depression",
-      "Non-invasive, without sedation",
-      "Protocol selected following assessment",
-    ],
-    linkLabel: "Learn more about TMS",
-    href: "/about-tms-treatment-on-psychiatric-illness/",
-  },
-  {
-    key: "ketamine",
-    eyebrow: "IM ketamine",
-    title: "Rapid-acting treatment when depression has not lifted",
-    body: "IM ketamine works through different brain pathways than conventional antidepressants. For some people with treatment-resistant depression, improvement can begin within hours or days—even after several previous treatments have not provided enough relief.",
-    points: [
-      "Can act more quickly than conventional antidepressants",
-      "May help when several treatments have not worked",
-      "Individualized treatment with psychiatrist-led monitoring",
-    ],
-    linkLabel: "Learn more about ketamine",
-    href: "/ketamine-treatment-resistant-depression-nanaimo/",
-  },
-] as const satisfies readonly VeteranTreatment[];
+export const VETERAN_TMS = {
+  eyebrow: "TMS",
+  title: "Non-invasive treatment that works differently from medication",
+  body: "TMS uses focused magnetic pulses to influence brain networks involved in mood regulation. Patients remain awake, and sedation or anaesthesia is not required.",
+  points: [
+    "Strongest established role in depression",
+    "Non-invasive, without sedation",
+    "Protocol selected following assessment",
+  ],
+  linkLabel: "Learn more about TMS",
+  href: "/about-tms-treatment-on-psychiatric-illness/",
+} as const;
 
 export const VETERAN_TREATMENT_INTRO =
-  "TMS and IM ketamine work differently from conventional antidepressant medications. They may offer another path forward for selected patients, but neither treatment is appropriate for everyone.";
+  "Your psychiatrist can assess whether transcranial magnetic stimulation (TMS) is an option based on your symptoms, medical history and previous treatments.";
 
 export const VETERAN_PATHWAY_EYEBROW = "A clear way forward";
 export const VETERAN_PATHWAY_HEADING = "From first contact to treatment";
@@ -177,20 +151,9 @@ export const VETERAN_EXPERIENCE_POINTS = [
 
 export const VETERAN_COVERAGE = {
   heading: "Clear information before treatment begins",
-  options: [
-    {
-      treatment: "TMS",
-      status: "May be authorized by VAC",
-      detail: "Written authorization is confirmed before treatment begins.",
-      tone: "covered",
-    },
-    {
-      treatment: "IM ketamine",
-      status: "Not included in the current VAC benefit schedule",
-      detail: "NeuroLinks offers IM ketamine separately when clinically appropriate.",
-      tone: "not-covered",
-    },
-  ],
+  treatment: "TMS",
+  status: "May be authorized by VAC",
+  detail: "Written authorization is confirmed before treatment begins.",
   body: [
     "Coverage is not automatic. If you are seeking VAC coverage for TMS, written authorization must be confirmed before treatment begins.",
     "NeuroLinks can prepare the clinical rationale, proposed protocol, schedule and estimated cost when authorization is required.",
@@ -202,7 +165,7 @@ export const VETERAN_COVERAGE = {
 
 export const VETERAN_CONTACT = {
   heading: "You do not have to determine the next step alone",
-  body: "You do not need to decide whether TMS or ketamine is right for you before contacting us. Tell us what you would like help understanding, and our team can explain the assessment and authorization process.",
+  body: "You do not need to decide whether TMS is right for you before contacting us. Tell us what you would like help understanding, and our team can explain the assessment and authorization process.",
   submitLabel: "Request a confidential reply",
 } as const;
 
@@ -216,12 +179,12 @@ export const VETERAN_FAQS: FaqItem[] = [
     a: "A physician or nurse practitioner referral is required for an MSP-covered psychiatric assessment. You are welcome to contact the clinic first. We can explain what is needed and, with your consent, correspond with your care provider or case manager. Clinicians can refer through our physician referral page or by fax.",
   },
   {
-    q: "Why might NeuroLinks recommend TMS first?",
-    a: "When clinically appropriate, we often recommend considering TMS first because it is non-invasive and generally has fewer treatment-day side effects. It does not normally cause medication-related sedation or dissociation, and most people can return to their usual activities afterward. Your psychiatrist will review your symptoms, previous treatments and preferences before recommending whether to try TMS.",
+    q: "When might NeuroLinks recommend TMS?",
+    a: "TMS may be considered when previous treatment has not helped enough. It is non-invasive and does not require sedation or anaesthesia. Most people can return to their usual activities afterward. Your psychiatrist will review your symptoms, previous treatments and preferences before recommending whether to try TMS.",
   },
   {
     q: "How frequently will I need to travel to Nanaimo?",
-    a: "It depends on the treatment. A standard TMS course is generally delivered five days a week over several weeks, and an accelerated course given over five days may be considered for selected patients. Ketamine is typically given twice a week during the initial phase. We confirm the schedule before treatment begins so travel can be planned.",
+    a: "A standard TMS course is generally delivered five days a week over several weeks. An accelerated course given over five days may be considered for selected patients. We review which schedule is suitable and confirm it before treatment begins so you can plan travel and accommodation.",
   },
   {
     q: "Can my VAC case manager, therapist or physician contact NeuroLinks?",

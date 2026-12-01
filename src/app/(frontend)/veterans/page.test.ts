@@ -313,7 +313,7 @@ test("primary CTAs stay on the Veterans page instead of leaving for \/contact\/"
   assert.equal(page.includes('href="/contact/"'), false);
   assert.match(page, /href=\{VETERAN_COORDINATION_PRIMARY_CTA\.href\}/);
   assert.ok(page.includes("/psychiatrist-tms-nanaimo/"), "missing internal link /psychiatrist-tms-nanaimo/");
-  assert.match(page, /VETERAN_TREATMENTS/);
+  assert.match(page, /VETERAN_TMS/);
   assert.match(page, /VETERAN_CONDITIONS/);
 });
 
