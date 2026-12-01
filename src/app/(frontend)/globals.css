@@ -2253,6 +2253,11 @@ h3,
   }
 }
 
+.tms-condition-grid.nmda-condition-stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
 .tms-condition-grid h3 {
   font-family: var(--font-body), Inter, ui-sans-serif, sans-serif;
   font-size: 0.75rem;

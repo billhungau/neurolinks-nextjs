@@ -299,100 +299,83 @@ export const TMS_FAQS: FaqItem[] = [
   },
 ];
 
-export const KETAMINE_FAQS: FaqItem[] = [
+export const NMDA_FAQS: FaqItem[] = [
   {
-    q: "How effective is ketamine treatment?",
+    q: "How effective is NMDA treatment?",
     a: answer(
-      "About two-thirds of patients with ",
-      [
-        "treatment-resistant depression",
-        "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037",
-      ],
+      "Studies have examined the medication used in this treatment for ",
+      ["treatment-resistant depression", "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037"],
       " and ",
       ["chronic PTSD", "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2020.20050596"],
-      " would respond to ketamine treatment, which is a reduction in half of the symptoms. It's imperative to emphasize that while ketamine boasts a rapid effect, the influence of a single-dose treatment is fleeting. To unlock an amplified and prolonged impact, ",
-      [
-        "multiple treatments are essential",
-        "https://www.sciencedirect.com/science/article/abs/pii/S0165032720327026",
-      ],
-      ".",
+      ". The evidence varies by condition and route of administration. Research has also examined ",
+      ["repeated treatment", "https://www.sciencedirect.com/science/article/abs/pii/S0165032720327026"],
+      ". Your psychiatrist can explain which findings are relevant to your situation.",
     ),
   },
   {
-    q: "How soon can I expect to see results with ketamine treatment?",
+    q: "When might I notice a change?",
     a: answer(
-      "Using a twice-weekly dosing schedule, some patients would respond within a week. However, the effect tends to be short-lasting with fewer treatments. A ",
-      [
-        "4-week treatment program",
-        "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037",
-      ],
-      " is recommended.",
+      "The timing and duration of any improvement vary. An ",
+      ["IV study with treatment for up to four weeks", "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037"],
+      " used a different route from the in-clinic injections described here. Your team reviews symptoms and side effects over time.",
     ),
   },
   {
-    q: "How is ketamine administered?",
+    q: "How is the medication administered?",
     a: answer(
-      "While ketamine can be administered in multiple routes, our centre uses ",
+      "A registered nurse gives the medication by injection in clinic under psychiatrist supervision. The initial course is typically scheduled twice weekly over 3 weeks. Research has evaluated ",
       ["intramuscular", "https://link.springer.com/article/10.1186/s12888-022-04268-5"],
       " and ",
-      [
-        "subcutaneous injections",
-        "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full",
-      ],
-      ", as they have demonstrated effectiveness. During the induction phase, ketamine is administered twice weekly over 3 weeks.",
+      ["subcutaneous injections", "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full"],
+      ". Your psychiatrist will explain the route and schedule proposed for you.",
     ),
   },
   {
-    q: "Is ketamine treatment safe?",
+    q: "What are the risks and side effects?",
     a: answer(
-      "Ketamine is highly accepted by most patients. In ",
-      ["most studies", "https://www.sciencedirect.com/science/article/pii/S0022395621001369"],
-      ", 95-100% of patients can complete the whole treatment course. However, like all medical treatments, ketamine can be associated with some ",
+      "Potential effects include dizziness, nausea, changes in blood pressure, and temporarily feeling detached or disoriented. Your nurse monitors how you feel and checks your vital signs. Your psychiatrist can explain the findings of ",
+      ["safety studies", "https://www.sciencedirect.com/science/article/pii/S0022395621001369"],
+      " and the ",
       ["side effects", "https://www.clinicalkey.com/#!/content/playContent/1-s2.0-S2215036617302729"],
-      ". Neurological: headaches and dizziness; less commonly sedation, faintness, poor coordination, or tremors; typically short-term. Psychotomimetic: dissociation, perceptual disturbances, and feelings of unreality; no long-term psychotomimetic effects have been reported in studies. Acute psychiatric: anxiety, agitation, or mood elevation; less frequently detachment, emotional blunting, or psychosis. Cognitive: memory loss, poor concentration, or confusion, typically short-lived. The clinic also remains vigilant regarding less common risks like long-term cognitive impairments, urinary tract symptoms and the development of tolerance.",
+      " and longer-term risks relevant to you.",
     ),
   },
   {
     q: "Is maintenance treatment necessary?",
-    a: "A maintenance treatment plan spanning six months is recommended. Nevertheless, given that many patients undergoing ketamine treatment have shown resistance to medications, experiencing mild relapse upon discontinuation of treatment is not uncommon. In such instances, resuming ketamine treatment often proves effective in alleviating symptoms.",
+    a: "Maintenance is an individual decision. At follow-up, your psychiatrist reviews how long any improvement lasts, any side effects, and your preferences before discussing whether to continue or consider other options.",
   },
   {
     q: "What factors affect the treatment outcome?",
     a: answer(
-      ["Positive predictors", "https://www.liebertpub.com/doi/abs/10.1089/cap.2023.0047"],
-      " of ketamine treatment outcome include: a shorter duration of depression; taking a concomitant antidepressant; being less treatment-resistant. ",
-      ["Negative outcome predictors", "https://onlinelibrary.wiley.com/doi/abs/10.1002/hup.2836"],
-      " include: a higher number of treatment failures; more severe depressive illness.",
+      "Researchers have studied whether factors such as illness duration, symptom severity and previous treatment response predict outcomes. See these studies on ",
+      ["possible predictors of improvement", "https://www.liebertpub.com/doi/abs/10.1089/cap.2023.0047"],
+      " and ",
+      ["factors associated with poorer response", "https://onlinelibrary.wiley.com/doi/abs/10.1002/hup.2836"],
+      ". These findings have limits when predicting any individual’s response.",
     ),
   },
   {
-    q: "Who cannot receive ketamine treatment?",
-    a: "Ketamine administration is contraindicated in patients with a heightened cardiovascular risk, including those with unstable angina and poorly controlled hypertension. Individuals with elevated intracranial and intraocular pressure should also refrain from ketamine treatment. Furthermore, patients with uncontrolled hyperthyroidism, severe liver disease, or a history of psychosis are advised to avoid ketamine therapy. Additionally, due to potential interactions with other substances, the use of substances and alcohol is discouraged during ketamine treatment. Pregnant patients are cautioned against undergoing ketamine therapy due to uncertainties regarding fetal risks.",
+    q: "Who may be advised against this treatment?",
+    a: "Let your psychiatrist know about medical conditions, pregnancy, current medications, substance use and any history of psychosis. They will explain how factors such as uncontrolled blood pressure or an unstable heart condition may affect whether treatment is suitable.",
   },
   {
-    q: "What is a ketamine bad trip?",
-    a: "Within this transformative experience, encountering a “bad trip” entails confronting intense emotions, anxiety, and a perceived loss of control. While these experiences can be uncomfortable and challenging, they are temporary and often indicative of deep-seated emotional or psychological issues that are surfacing. Another aspect is the sense of time distortion. A bad trip is one in which the person experiences sensory overload, vivid hallucinations, and deep thoughts that are challenging to deal with in the moment. In our nurturing environment, your well-being is our top priority. We provide unwavering support and guidance throughout your journey.",
+    q: "What if I feel distressed during treatment?",
+    a: "Some people feel detached, anxious or disoriented during an appointment. Tell your nurse if this happens. They can help you manage the experience and continue monitoring you during recovery.",
   },
   {
-    q: "Is ketamine treatment FDA-approved?",
+    q: "Is the medication approved in Canada for depression?",
     a: answer(
-      "At present, the FDA has approved only one type of ketamine called esketamine for treating major depressive disorder. It's a specific part of ketamine called the S-enantiomer. However, research indicates that ",
-      [
-        "esketamine might not work as well as the full mixture of ketamine",
-        "https://www.sciencedirect.com/science/article/pii/S016503272032766X",
-      ],
-      ". That is why many ketamine clinics use ketamine “off-label” for treating psychiatric disorders, even though it's not officially approved for those uses.",
+      "The injectable medication used in this service is authorized in Canada for anesthetic uses. Its use here for depression is off-label. Your psychiatrist can explain what that means and discuss alternatives. See ",
+      ["Health Canada’s information on off-label use", "https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/health-product-infowatch/march-2022.html"],
+      ".",
     ),
   },
   {
-    q: "How should I choose among ketamine and TMS treatments?",
+    q: "How do I choose between NMDA treatment and TMS?",
     a: answer(
-      "Both treatments demonstrate efficacy in addressing several mental illnesses, albeit through distinct mechanisms. To summarize, their efficacy is similar. Ketamine offers a rapid onset of action, whereas TMS is associated with a lower incidence of side effects. Ketamine has more ",
-      [
-        "short-term side effects",
-        "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(22)00317-0/abstract",
-      ],
-      ". TMS onset 4-6 weeks; ketamine within 2 weeks, sometimes hours or days. Effectiveness similar, about 2/3 of patients would significantly improve. TMS is more durable. After TMS patients can return to work; after ketamine recovery time may be up to a few hours and driving is not recommended on the treatment day. TMS sessions usually 20-30 (4-6 weeks); ketamine about 4-6 sessions (2-3 weeks). Individuals who do not respond to one treatment may find success with the other. The decision is made collaboratively with the patient and healthcare provider.",
+      "They differ in how they’re delivered, what a visit involves and their ",
+      ["short-term side effects", "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(22)00317-0/abstract"],
+      ". Your psychiatrist can review the evidence for each option and discuss how it fits your treatment history, health and preferences.",
     ),
   },
 ];

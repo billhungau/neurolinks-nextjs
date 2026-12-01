@@ -8,7 +8,7 @@ import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { TextLink } from "@/components/TextLink";
 import { TmsDisclosure } from "@/components/tms/TmsDisclosure";
 import { TmsSectionNav } from "@/components/tms/TmsSectionNav";
-import type { FaqItem } from "@/content/faqs";
+import { NMDA_FAQS } from "@/content/faqs";
 import { MEDIA } from "@/lib/media";
 import { IMG_SIZES } from "@/lib/image-sizes";
 import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
@@ -28,25 +28,6 @@ const TREATMENT_SECTIONS = [
   { id: "conditions", label: "Conditions" },
   { id: "faqs", label: "FAQs" },
 ] as const;
-
-const APPOINTMENT_FAQS: FaqItem[] = [
-  {
-    q: "What happens at the initial assessment?",
-    a: "Your psychiatrist reviews your symptoms, past treatments and medical history, then discusses which options may be suitable for you.",
-  },
-  {
-    q: "How is treatment supervised?",
-    a: "A registered nurse administers the medication by injection and monitors your vital signs and how you feel during the visit. A psychiatrist oversees your treatment.",
-  },
-  {
-    q: "When will I know which medication is being considered?",
-    a: "If your psychiatrist recommends a medication, they will tell you its name and explain the evidence, potential side effects and alternatives before you decide whether to proceed.",
-  },
-  {
-    q: "How will we decide whether to continue treatment?",
-    a: "Your care team reviews your symptoms, response and any side effects during follow-up. Your psychiatrist discusses any changes to the treatment plan with you.",
-  },
-];
 
 const SUPPORT = [
   {
@@ -69,13 +50,8 @@ const SUPPORT = [
   },
 ] as const;
 
-const PRINCIPAL = [
-  "Major depressive disorder",
-  "Treatment-resistant depression",
-  "Bipolar depression",
-] as const;
-
 const INDIVIDUAL = [
+  "Bipolar depression",
   "Post-traumatic stress disorder",
   "Anxiety disorders",
   "Obsessive-compulsive disorder",
@@ -254,13 +230,11 @@ export default function NmdaTreatmentPage() {
               diagnosis and treatment history to determine whether supervised in-clinic treatment
               may be appropriate for you.
             </p>
-            <div className="tms-condition-grid">
+            <div className="tms-condition-grid nmda-condition-stack">
               <div>
                 <h3>Principal clinical focus</h3>
                 <ul>
-                  {PRINCIPAL.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
+                  <li>Treatment-resistant depression</li>
                 </ul>
               </div>
               <div>
@@ -303,12 +277,12 @@ export default function NmdaTreatmentPage() {
 
       <section id="faqs" className="tms-section bg-white">
         <div className="tms-wrap">
-          <FaqJsonLd items={APPOINTMENT_FAQS} />
+          <FaqJsonLd items={NMDA_FAQS} />
           <div className="tms-faq-layout">
             <div className="tms-faq-intro">
               <h2 className="tms-h2">Frequently asked questions</h2>
               <p className="tms-lede mt-4">
-                Answers to common questions about assessment, supervision and follow-up.
+                Answers about effectiveness, side effects, treatment visits and how this option compares with TMS.
               </p>
               <p className="mt-6">
                 <Link href="/contact/" className="tms-text-link">
@@ -316,7 +290,7 @@ export default function NmdaTreatmentPage() {
                 </Link>
               </p>
             </div>
-            <FaqAccordion items={APPOINTMENT_FAQS} variant="editorial" />
+            <FaqAccordion items={NMDA_FAQS} variant="editorial" />
           </div>
         </div>
       </section>

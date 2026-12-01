@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
-  KETAMINE_FAQS,
+  NMDA_FAQS,
   TMS_FAQS,
   collectFaqEvidenceLinks,
   faqAnswerText,
@@ -96,64 +96,64 @@ const TMS_EXPECTED = [
   },
 ] as const;
 
-const KETAMINE_EXPECTED = [
+const NMDA_EXPECTED = [
   {
-    q: "How effective is ketamine treatment?",
+    q: "How effective is NMDA treatment?",
     value: "treatment-resistant depression",
     href: "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037",
   },
   {
-    q: "How effective is ketamine treatment?",
+    q: "How effective is NMDA treatment?",
     value: "chronic PTSD",
     href: "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2020.20050596",
   },
   {
-    q: "How effective is ketamine treatment?",
-    value: "multiple treatments are essential",
+    q: "How effective is NMDA treatment?",
+    value: "repeated treatment",
     href: "https://www.sciencedirect.com/science/article/abs/pii/S0165032720327026",
   },
   {
-    q: "How soon can I expect to see results with ketamine treatment?",
-    value: "4-week treatment program",
+    q: "When might I notice a change?",
+    value: "IV study with treatment for up to four weeks",
     href: "https://ajp.psychiatryonline.org/doi/full/10.1176/appi.ajp.2016.16010037",
   },
   {
-    q: "How is ketamine administered?",
+    q: "How is the medication administered?",
     value: "intramuscular",
     href: "https://link.springer.com/article/10.1186/s12888-022-04268-5",
   },
   {
-    q: "How is ketamine administered?",
+    q: "How is the medication administered?",
     value: "subcutaneous injections",
     href: "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.513068/full",
   },
   {
-    q: "Is ketamine treatment safe?",
-    value: "most studies",
+    q: "What are the risks and side effects?",
+    value: "safety studies",
     href: "https://www.sciencedirect.com/science/article/pii/S0022395621001369",
   },
   {
-    q: "Is ketamine treatment safe?",
+    q: "What are the risks and side effects?",
     value: "side effects",
     href: "https://www.clinicalkey.com/#!/content/playContent/1-s2.0-S2215036617302729",
   },
   {
     q: "What factors affect the treatment outcome?",
-    value: "Positive predictors",
+    value: "possible predictors of improvement",
     href: "https://www.liebertpub.com/doi/abs/10.1089/cap.2023.0047",
   },
   {
     q: "What factors affect the treatment outcome?",
-    value: "Negative outcome predictors",
+    value: "factors associated with poorer response",
     href: "https://onlinelibrary.wiley.com/doi/abs/10.1002/hup.2836",
   },
   {
-    q: "Is ketamine treatment FDA-approved?",
-    value: "esketamine might not work as well as the full mixture of ketamine",
-    href: "https://www.sciencedirect.com/science/article/pii/S016503272032766X",
+    q: "Is the medication approved in Canada for depression?",
+    value: "Health Canada’s information on off-label use",
+    href: "https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/health-product-infowatch/march-2022.html",
   },
   {
-    q: "How should I choose among ketamine and TMS treatments?",
+    q: "How do I choose between NMDA treatment and TMS?",
     value: "short-term side effects",
     href: "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(22)00317-0/abstract",
   },
@@ -187,37 +187,37 @@ test("TMS FAQ questions remain the published set", () => {
   );
 });
 
-test("ketamine FAQ retains 10 questions and 12 evidence links", () => {
-  assert.equal(KETAMINE_FAQS.length, 10);
-  const links = collectFaqEvidenceLinks(KETAMINE_FAQS);
+test("NMDA FAQ retains 10 questions and 12 evidence links", () => {
+  assert.equal(NMDA_FAQS.length, 10);
+  const links = collectFaqEvidenceLinks(NMDA_FAQS);
   assert.equal(links.length, 12);
   assert.deepEqual(
     links.map((link) => ({ value: link.value, href: link.href })),
-    KETAMINE_EXPECTED.map(({ value, href }) => ({ value, href })),
+    NMDA_EXPECTED.map(({ value, href }) => ({ value, href })),
   );
 });
 
-test("ketamine FAQ questions remain the published set", () => {
+test("NMDA FAQ questions remain the published set", () => {
   assert.deepEqual(
-    KETAMINE_FAQS.map((item) => item.q),
+    NMDA_FAQS.map((item) => item.q),
     [
-      "How effective is ketamine treatment?",
-      "How soon can I expect to see results with ketamine treatment?",
-      "How is ketamine administered?",
-      "Is ketamine treatment safe?",
+      "How effective is NMDA treatment?",
+      "When might I notice a change?",
+      "How is the medication administered?",
+      "What are the risks and side effects?",
       "Is maintenance treatment necessary?",
       "What factors affect the treatment outcome?",
-      "Who cannot receive ketamine treatment?",
-      "What is a ketamine bad trip?",
-      "Is ketamine treatment FDA-approved?",
-      "How should I choose among ketamine and TMS treatments?",
+      "Who may be advised against this treatment?",
+      "What if I feel distressed during treatment?",
+      "Is the medication approved in Canada for depression?",
+      "How do I choose between NMDA treatment and TMS?",
     ],
   );
 });
 
 test("each expected phrase appears in the matching FAQ answer", () => {
-  for (const expected of [...TMS_EXPECTED, ...KETAMINE_EXPECTED]) {
-    const faqs = TMS_EXPECTED.some((item) => item === expected) ? TMS_FAQS : KETAMINE_FAQS;
+  for (const expected of [...TMS_EXPECTED, ...NMDA_EXPECTED]) {
+    const faqs = TMS_EXPECTED.some((item) => item === expected) ? TMS_FAQS : NMDA_FAQS;
     const item = faqs.find((faq) => faq.q === expected.q);
     assert.ok(item, `missing question: ${expected.q}`);
     const text = faqAnswerText(item.a);
@@ -267,7 +267,7 @@ test("structured TMS answers keep the published wording for JSON-LD", () => {
 });
 
 test("FAQ plain text is available for JSON-LD and never stringifies as objects", () => {
-  for (const item of [...TMS_FAQS, ...KETAMINE_FAQS]) {
+  for (const item of [...TMS_FAQS, ...NMDA_FAQS]) {
     const text = faqAnswerText(item.a);
     assert.equal(typeof text, "string");
     assert.ok(text.length > 0);
@@ -286,18 +286,18 @@ test("FAQ plain text is available for JSON-LD and never stringifies as objects",
   assert.equal(ect.includes("usually 20-30 sessions"), false);
 });
 
-test("ketamine induction schedule is twice weekly over 3 weeks", () => {
-  const item = KETAMINE_FAQS.find((faq) => faq.q === "How is ketamine administered?");
+test("NMDA induction schedule is twice weekly over 3 weeks", () => {
+  const item = NMDA_FAQS.find((faq) => faq.q === "How is the medication administered?");
   assert.ok(item);
   const text = faqAnswerText(item.a);
   assert.match(text, /twice weekly over 3 weeks/);
   assert.equal(text.includes("twice weekly over 4 weeks"), false);
-  const results = KETAMINE_FAQS.find(
-    (faq) => faq.q === "How soon can I expect to see results with ketamine treatment?",
+  const results = NMDA_FAQS.find(
+    (faq) => faq.q === "When might I notice a change?",
   );
   assert.ok(results);
   const resultsText = faqAnswerText(results.a);
-  assert.match(resultsText, /4-week treatment program/);
+  assert.match(resultsText, /IV study with treatment for up to four weeks/);
 });
 
 test("ECT comparison states that ECT needs anesthesia", () => {
