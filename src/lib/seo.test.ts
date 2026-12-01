@@ -8,10 +8,10 @@ const REQUIRED_TITLES: Record<string, string> = {
   "/about-tms-treatment-on-psychiatric-illness/": "TMS Therapy in Nanaimo, Vancouver Island | NeuroLinks",
   "/ketamine-treatment-resistant-depression-nanaimo/": "NMDA Treatment in Nanaimo, BC | NeuroLinks",
   "/services-psychiatric-tms-ketamine-treatment/": "Psychiatric Assessment & Treatment in Nanaimo | NeuroLinks",
-  "/veterans/": "TMS & Ketamine Treatment for Veterans in BC | NeuroLinks",
+  "/veterans/": "Mental Health Treatment for Veterans in BC | NeuroLinks",
   "/psychiatrist-tms-nanaimo/": "Dr. Chi Hung Au & Our Team | NeuroLinks Nanaimo",
-  "/physician-referral/": "Refer a Patient for TMS or Ketamine | NeuroLinks",
-  "/contact/": "Contact NeuroLinks | Nanaimo TMS & Ketamine Clinic",
+  "/physician-referral/": "Physician Referral for Interventional Psychiatry | NeuroLinks",
+  "/contact/": "Contact NeuroLinks | Nanaimo Psychiatry & TMS Clinic",
 };
 
 test("main English pages have unique titles without a leftover template suffix", () => {
@@ -50,11 +50,11 @@ test("sitemap routes are the eight indexable English pages only", () => {
   assert.equal(veterans?.inSitemap, true);
   assert.equal(
     veterans?.seoTitle,
-    "TMS & Ketamine Treatment for Veterans in BC | NeuroLinks",
+    "Mental Health Treatment for Veterans in BC | NeuroLinks",
   );
   assert.equal(
     veterans?.seoDescription,
-    "Psychiatrist-led assessment, TMS and ketamine treatment for Veterans in BC, with support navigating VAC and Medavie Blue Cross preauthorization.",
+    "Psychiatrist-led assessment and treatment for Veterans experiencing depression, anxiety or trauma-related symptoms, with support preparing VAC preauthorization documentation.",
   );
   assert.equal(productionUrl("/veterans/"), "https://neurolinks.ca/veterans/");
 });
@@ -76,5 +76,11 @@ test("Open Graph image URLs are production-origin and 1200x630 files exist", asy
     const path = `public/media/og/${name}.jpg`;
     assert.equal(existsSync(path), true, path);
     assert.equal(productionUrl(`/media/og/${name}.jpg`), `https://neurolinks.ca/media/og/${name}.jpg`);
+  }
+});
+
+ test("public manifest metadata does not name controlled medications", () => {
+  for (const page of PAGE_MANIFEST) {
+    assert.doesNotMatch(`${page.seoTitle} ${page.seoDescription}`, /ketamine|spravato/i);
   }
 });
