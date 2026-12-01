@@ -19,7 +19,7 @@ import { PAGE_OG_IMAGES, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Dr. Chi Hung Au & Our Team | NeuroLinks Nanaimo",
   description:
-    "Meet Dr. Chi Hung Au and the NeuroLinks team in Nanaimo. Learn about our psychiatrist-led TMS and ketamine treatment and individualized approach to care.",
+    "Meet Dr. Chi Hung Au and the NeuroLinks team in Nanaimo. Learn about our psychiatrist-led interventional psychiatry services and individualized approach to care.",
   path: "/psychiatrist-tms-nanaimo/",
   image: PAGE_OG_IMAGES.about,
 });
