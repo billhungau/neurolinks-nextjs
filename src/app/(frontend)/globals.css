@@ -989,7 +989,7 @@ h3,
 .home-hero-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1960 / 802;
+  aspect-ratio: 1755 / 896;
 }
 
 #home-hero .hero-photo {
@@ -1019,7 +1019,7 @@ h3,
   line-height: 1.08;
   letter-spacing: -0.028em;
   color: #fff;
-  text-shadow: 0 1px 10px rgb(7 29 52 / 0.28);
+  text-shadow: 0 2px 12px rgb(7 29 52 / 0.55);
 }
 
 .home-hero-lede {
@@ -1028,8 +1028,8 @@ h3,
   font-size: 1rem;
   line-height: 1.55;
   letter-spacing: 0.01em;
-  color: rgb(255 255 255 / 0.94);
-  text-shadow: 0 1px 8px rgb(7 29 52 / 0.3);
+  color: #fff;
+  text-shadow: 0 2px 10px rgb(7 29 52 / 0.55);
 }
 
 .home-hero-lede span {
@@ -1082,8 +1082,8 @@ h3,
 }
 
 #home-hero .home-hero-secondary {
-  border: 1px solid rgb(255 255 255 / 0.55);
-  background: rgb(var(--nl-hero-navy) / 0.32);
+  border: 1px solid rgb(255 255 255 / 0.72);
+  background: rgb(var(--nl-hero-navy) / 0.65);
   color: #fff;
   font-weight: 500;
 }
@@ -1091,7 +1091,7 @@ h3,
 #home-hero .home-hero-secondary:hover,
 #home-hero .home-hero-secondary:focus-visible {
   border-color: rgb(255 255 255 / 0.78);
-  background: rgb(var(--nl-hero-navy) / 0.48);
+  background: rgb(var(--nl-hero-navy) / 0.8);
 }
 
 @media (min-width: 390px) {
@@ -1101,8 +1101,7 @@ h3,
 }
 
 /**
- * Soft join from the full-width photograph into navy copy. The retouched
- * file already carries left/top shading, so this is a seam blend only.
+ * Soft join from the full-width photograph into navy copy on mobile.
  */
 .home-hero-wash {
   position: absolute;
@@ -1157,14 +1156,14 @@ h3,
     font-size: clamp(2.55rem, 4.1vw, 3.35rem);
     line-height: 1.07;
     letter-spacing: -0.032em;
-    text-shadow: 0 1px 18px rgb(7 29 52 / 0.35);
+    text-shadow: 0 3px 16px rgb(7 29 52 / 0.55);
   }
 
   .home-hero-lede {
     margin-top: 1.15rem;
     font-size: 1.0625rem;
     line-height: 1.6;
-    text-shadow: 0 1px 14px rgb(7 29 52 / 0.4);
+    text-shadow: 0 2px 12px rgb(7 29 52 / 0.65);
   }
 
   .home-hero-actions {
@@ -1183,15 +1182,17 @@ h3,
     padding: 0 1rem;
   }
 
-  /* Photograph already includes left and top shading — keep the right side bright. */
+  /* Darken the text area while keeping the right-hand clinical scene bright. */
   .home-hero-wash {
     inset: 0;
     height: auto;
     background: linear-gradient(
       90deg,
-      rgb(var(--nl-hero-navy) / 0.18) 0%,
-      rgb(var(--nl-hero-navy) / 0.08) 22%,
-      transparent 42%
+      rgb(var(--nl-hero-navy) / 0.82) 0%,
+      rgb(var(--nl-hero-navy) / 0.76) 32%,
+      rgb(var(--nl-hero-navy) / 0.58) 42%,
+      rgb(var(--nl-hero-navy) / 0.24) 55%,
+      transparent 70%
     );
   }
 }
@@ -1210,6 +1211,19 @@ h3,
   .home-hero-lede {
     font-size: 1.125rem;
     line-height: 1.62;
+  }
+}
+
+/* Tablet copy occupies a larger fraction of the frame. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-hero-wash {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--nl-hero-navy) / 0.85) 0%,
+      rgb(var(--nl-hero-navy) / 0.78) 48%,
+      rgb(var(--nl-hero-navy) / 0.55) 65%,
+      transparent 92%
+    );
   }
 }
 
