@@ -53,7 +53,7 @@ const TREATMENT_VIDEOS = {
   ketamine: {
     id: LANDING_YOUTUBE.ketamine,
     poster: LANDING_VIDEO_POSTERS.ketamine.local,
-    title: "Ketamine's Path to Healing Treatment-Resistant Mental Illness",
+    title: "Supervised NMDA Medication Treatment",
   },
 } as const;
 
@@ -143,7 +143,7 @@ export default function LandingPage() {
                   Discuss your treatment options
                 </ButtonLink>
                 <ButtonLink href="#treatment" variant="on-dark" className="landing-hero-secondary">
-                  Explore TMS &amp; ketamine
+                  Explore TMS &amp; NMDA treatment
                 </ButtonLink>
               </div>
             </div>
@@ -214,13 +214,23 @@ export default function LandingPage() {
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
-                    <ExplainerVideo
-                      videoId={video.id}
-                      poster={video.poster}
-                      title={video.title}
-                      playLabel={item.playLabel}
-                      watchLabel="Watch explainer"
-                    />
+                    {item.video === "tms" ? (
+                      <ExplainerVideo
+                        videoId={video.id}
+                        poster={video.poster}
+                        title={video.title}
+                        playLabel={item.playLabel}
+                        watchLabel="Watch explainer"
+                      />
+                    ) : (
+                      <Image
+                        src="/media/images/Psychedelic_NMDA_Treatment.webp"
+                        alt="Supervised treatment room at NeuroLinks"
+                        width={960}
+                        height={540}
+                        className="h-auto w-full rounded-lg object-cover"
+                      />
+                    )}
                     <div className="landing-tx-actions">
                       <ButtonLink href="#inquiry" variant="accent" className="landing-tx-cta">
                         {item.ctaLabel}
