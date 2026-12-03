@@ -388,13 +388,13 @@ export const NMDA_FAQS: FaqItem[] = [
 
 export const LANDING_FAQS: FaqItem[] = [
   {
-    q: "Why consider TMS or ketamine when medications haven't worked?",
+    q: "Why consider TMS or NMDA treatment when medications haven't worked?",
     a: [
       para(
         "Some individuals do not experience sufficient benefit from antidepressant medications, or cannot tolerate their side effects.",
       ),
       para(
-        "TMS and ketamine are ",
+        "TMS and NMDA treatment are ",
         { strong: "evidence-based treatments" },
         " that work through different mechanisms than traditional medications and may offer additional options when standard approaches have not provided adequate relief.",
       ),
@@ -413,7 +413,7 @@ export const LANDING_FAQS: FaqItem[] = [
         "With TMS, changes often emerge gradually over the course of treatment, though some individuals notice improvements earlier.",
       ),
       para(
-        "Ketamine therapy may produce more rapid changes for some people, ",
+        "Supervised NMDA treatment may produce more rapid changes for some people, ",
         { strong: "sometimes within days" },
         ", though responses differ.",
       ),
@@ -424,7 +424,7 @@ export const LANDING_FAQS: FaqItem[] = [
     q: "Will the results last, or will my symptoms come back?",
     a: [
       para(
-        "Both TMS and ketamine aim to produce meaningful symptom improvement, but ",
+        "Both TMS and NMDA treatment aim to produce meaningful symptom improvement, but ",
         { strong: "long-term outcomes vary" },
         " between individuals.",
       ),
@@ -438,7 +438,7 @@ export const LANDING_FAQS: FaqItem[] = [
     ],
   },
   {
-    q: "How do I know if I'm the right candidate for TMS or ketamine therapy?",
+    q: "How do I know if I'm the right candidate for TMS or NMDA treatment?",
     a: [
       para(
         "Candidacy is determined through a ",
@@ -456,13 +456,13 @@ export const LANDING_FAQS: FaqItem[] = [
     a: [
       bullets(
         "TMS is generally well tolerated; common side effects may include scalp discomfort or headache, usually mild and temporary.",
-        "Ketamine therapy can cause short-term effects such as dissociation, changes in blood pressure, or nausea, which are monitored closely during treatment.",
+        "Supervised NMDA treatment can cause short-term effects such as dissociation, changes in blood pressure, or nausea, which are monitored closely during treatment.",
       ),
       para("Your psychiatrist will review potential risks and benefits in detail before proceeding."),
     ],
   },
   {
-    q: "How do TMS and ketamine actually work on the brain?",
+    q: "How do TMS and NMDA treatment actually work on the brain?",
     a: [
       para(
         "Transcranial Magnetic Stimulation (TMS) uses ",
@@ -472,9 +472,9 @@ export const LANDING_FAQS: FaqItem[] = [
         " and does not require anesthesia.",
       ),
       para(
-        "Ketamine therapy works through a different mechanism. Ketamine affects ",
+        "Supervised NMDA treatment works through a different mechanism. The medication affects ",
         { strong: "glutamate signaling" },
-        " in the brain and is thought to promote rapid changes in neural connectivity and plasticity. This mechanism is distinct from traditional antidepressants and may help explain why some individuals experience improvement even after multiple medication trials. Ketamine is administered in a medically supervised setting with careful monitoring.",
+        " in the brain and is thought to promote rapid changes in neural connectivity and plasticity. This mechanism is distinct from traditional antidepressants and may help explain why some individuals experience improvement even after multiple medication trials. The medication is administered in a medically supervised setting with careful monitoring.",
       ),
       para(
         "Both treatments are offered within a structured psychiatric assessment to determine appropriateness, safety, and expected benefit based on an individual's clinical history.",
@@ -496,10 +496,10 @@ export const LANDING_FAQS: FaqItem[] = [
     ],
   },
   {
-    q: "How is ketamine therapy administered and monitored?",
+    q: "How is NMDA treatment administered and monitored?",
     a: [
       para(
-        "Ketamine is administered ",
+        "The medication is administered ",
         { strong: "intramuscularly" },
         " by a ",
         { strong: "registered nurse" },
@@ -511,7 +511,7 @@ export const LANDING_FAQS: FaqItem[] = [
     ],
   },
   {
-    q: "What happens if I don't respond to TMS or ketamine?",
+    q: "What happens if I don't respond to TMS or NMDA treatment?",
     a: [
       para({ strong: "Not all individuals respond" }, " to these treatments."),
       para(

@@ -585,3 +585,36 @@
     margin-top: 0.55rem;
   }
 }
+
+/* Keep white hero copy readable over the clinic photograph. */
+.landing-reference-page .landing-hero-copy h1 {
+  text-shadow: 0 2px 14px rgba(5, 19, 34, 0.85);
+}
+.landing-reference-page .landing-hero-support {
+  color: #fff;
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(5, 19, 34, 0.9);
+}
+.landing-reference-page .landing-hero-secondary {
+  background: rgba(11, 29, 46, 0.72);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+@media (min-width: 768px) {
+  .landing-reference-page .landing-hero-wash {
+    background: linear-gradient(90deg, rgba(9, 28, 45, 0.72) 0%, rgba(9, 28, 45, 0.78) 42%, rgba(9, 28, 45, 0.54) 60%, rgba(9, 28, 45, 0.05) 100%);
+  }
+}
+@media (max-width: 767px) {
+  .landing-reference-page .landing-hero-wash {
+    height: 72%;
+    background: linear-gradient(180deg, transparent, rgba(9, 28, 45, 0.92));
+  }
+}
+.landing-reference-page .landing-nmda-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8.3;
+  object-fit: cover;
+  margin-top: 1.35rem;
+  border-radius: 12px;
+}

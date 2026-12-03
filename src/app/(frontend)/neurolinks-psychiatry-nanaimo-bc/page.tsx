@@ -50,11 +50,6 @@ const TREATMENT_VIDEOS = {
     poster: LANDING_VIDEO_POSTERS.tms.local,
     title: "Transcranial Magnetic Stimulation Treatment: Illuminating the Journey Through Mental Darkness",
   },
-  ketamine: {
-    id: LANDING_YOUTUBE.ketamine,
-    poster: LANDING_VIDEO_POSTERS.ketamine.local,
-    title: "Ketamine's Path to Healing Treatment-Resistant Mental Illness",
-  },
 } as const;
 
 const HERO_ALT = "TMS coil on the left and medication vial on the right at NeuroLinks";
@@ -143,7 +138,7 @@ export default function LandingPage() {
                   Discuss your treatment options
                 </ButtonLink>
                 <ButtonLink href="#treatment" variant="on-dark" className="landing-hero-secondary">
-                  Explore TMS &amp; ketamine
+                  Explore TMS &amp; NMDA treatment
                 </ButtonLink>
               </div>
             </div>
@@ -202,7 +197,7 @@ export default function LandingPage() {
             </h2>
             <div className="landing-tx-grid">
               {LANDING_TREATMENTS.map((item) => {
-                const video = TREATMENT_VIDEOS[item.video];
+                const video = TREATMENT_VIDEOS.tms;
                 return (
                   <article key={item.href} className="tx-feature landing-tx">
                     <h3 className="landing-tx-title font-serif text-2xl font-semibold text-[var(--nl-navy)] md:text-[1.75rem]">
@@ -214,13 +209,23 @@ export default function LandingPage() {
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
-                    <ExplainerVideo
-                      videoId={video.id}
-                      poster={video.poster}
-                      title={video.title}
-                      playLabel={item.playLabel}
-                      watchLabel="Watch explainer"
-                    />
+                    {item.video === "tms" ? (
+                      <ExplainerVideo
+                        videoId={video.id}
+                        poster={video.poster}
+                        title={video.title}
+                        playLabel={item.playLabel}
+                        watchLabel="Watch explainer"
+                      />
+                    ) : (
+                      <Image
+                        src="/media/images/Psychedelic_NMDA_Treatment.webp"
+                        alt="Supervised treatment room at NeuroLinks"
+                        width={960}
+                        height={540}
+                        className="landing-nmda-photo"
+                      />
+                    )}
                     <div className="landing-tx-actions">
                       <ButtonLink href="#inquiry" variant="accent" className="landing-tx-cta">
                         {item.ctaLabel}

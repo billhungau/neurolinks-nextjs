@@ -8,7 +8,7 @@ export const LANDING_HEADLINE =
   "Advanced Treatment for Depression When Medication Hasn’t Helped Enough";
 
 export const LANDING_SUPPORTING_LINES = [
-  "Psychiatrist-led TMS and ketamine treatment in Nanaimo",
+  "Psychiatrist-led TMS and in-clinic supervised psychedelic (NMDA) treatment in Nanaimo",
   "Assessment, treatment planning and monitoring tailored to your clinical history.",
 ] as const;
 
@@ -53,7 +53,7 @@ export const LANDING_COVERAGE = [
   },
   {
     title: "Other treatment coverage",
-    body: "Coverage for TMS or ketamine can vary by insurer, benefit plan, or funding source. Our team can explain what documentation may be needed.",
+    body: "Coverage for TMS or NMDA treatment can vary by insurer, benefit plan, or funding source. Our team can explain what documentation may be needed.",
     icon: "other",
   },
 ] as const;
@@ -79,17 +79,17 @@ export const LANDING_TREATMENTS = [
   },
   {
     href: "/ketamine-treatment-resistant-depression-nanaimo/",
-    title: "Ketamine Therapy",
+    title: "In-clinic supervised psychedelic (NMDA) treatment",
     benefit:
       "Rapid improvement begins within hours or days—considerably faster than with conventional antidepressants.",
     points: [
       "An experienced registered nurse provides preparation, support during treatment and post-session reflection, with vital-sign monitoring.",
       "A psychiatrist oversees each session in a medically supervised clinic setting.",
     ],
-    ctaLabel: "Ask about ketamine",
-    linkLabel: "Learn more about ketamine",
+    ctaLabel: "Ask about NMDA treatment",
+    linkLabel: "Learn more about NMDA treatment",
     video: "ketamine",
-    playLabel: "Play ketamine explainer video",
+    playLabel: "Play NMDA treatment explainer video",
   },
 ] as const;
 
@@ -128,6 +128,6 @@ export const LANDING_NEXT_STEPS = [
   {
     index: "04",
     title: "After the assessment",
-    body: "TMS, ketamine, or another option may be recommended when clinically appropriate. Treatment coverage is separate from the assessment.",
+    body: "TMS, supervised NMDA treatment, or another option may be recommended when clinically appropriate. Treatment coverage is separate from the assessment.",
   },
 ] as const;
