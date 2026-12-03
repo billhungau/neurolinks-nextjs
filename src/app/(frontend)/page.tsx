@@ -79,7 +79,7 @@ const FORWARD_INTRO =
 
 const FORWARD_CTA = { href: "/contact/", label: "Talk to our team" } as const;
 
-const HERO_ALT = "TMS coil on the left and medication vial on the right at NeuroLinks";
+const HERO_ALT = "TMS coil and a patient receiving supportive care in a clinical setting at NeuroLinks";
 
 /**
  * One landscape photograph for every viewport. Phones show it full-width at
