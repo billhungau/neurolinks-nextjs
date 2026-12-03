@@ -180,8 +180,8 @@ export default function AboutUsPage() {
                     src={MEDIA.tmsMachine}
                     alt="TMS treatment room at NeuroLinks"
                     fill
-                    sizes={IMG_SIZES.third}
-                    className="object-cover object-[72%_46%]"
+                    sizes={IMG_SIZES.half}
+                    className="object-cover object-[center_46%]"
                   />
                 </div>
                 <figcaption>TMS treatment room at NeuroLinks</figcaption>
