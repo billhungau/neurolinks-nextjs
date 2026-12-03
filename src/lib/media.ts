@@ -13,7 +13,7 @@ export const MEDIA = {
   drAu: "/media/images/Neurolink-Portraits-Au-768x768.jpg",
   julie: "/media/images/0N4A2683-768x764.jpg",
   hannah: "/media/images/Hannah-768x901.jpg",
-  lauralee: "/media/images/Lauralee-768x960.jpeg",
+  lauralee: "/media/images/Nurse_Lauralee.webp",
   consult: "/media/images/medical-consultation-768x432.jpg",
   cognitive: "/media/images/cognitive-testing-768x512.jpg",
   brain: "/media/images/human-brain-768x614.jpg",
