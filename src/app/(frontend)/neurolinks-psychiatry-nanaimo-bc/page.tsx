@@ -50,11 +50,6 @@ const TREATMENT_VIDEOS = {
     poster: LANDING_VIDEO_POSTERS.tms.local,
     title: "Transcranial Magnetic Stimulation Treatment: Illuminating the Journey Through Mental Darkness",
   },
-  ketamine: {
-    id: LANDING_YOUTUBE.ketamine,
-    poster: LANDING_VIDEO_POSTERS.ketamine.local,
-    title: "Supervised NMDA Medication Treatment",
-  },
 } as const;
 
 const HERO_ALT = "TMS coil on the left and medication vial on the right at NeuroLinks";
@@ -202,7 +197,7 @@ export default function LandingPage() {
             </h2>
             <div className="landing-tx-grid">
               {LANDING_TREATMENTS.map((item) => {
-                const video = TREATMENT_VIDEOS[item.video];
+                const video = TREATMENT_VIDEOS.tms;
                 return (
                   <article key={item.href} className="tx-feature landing-tx">
                     <h3 className="landing-tx-title font-serif text-2xl font-semibold text-[var(--nl-navy)] md:text-[1.75rem]">
@@ -228,7 +223,7 @@ export default function LandingPage() {
                         alt="Supervised treatment room at NeuroLinks"
                         width={960}
                         height={540}
-                        className="h-auto w-full rounded-lg object-cover"
+                        className="landing-nmda-photo"
                       />
                     )}
                     <div className="landing-tx-actions">
