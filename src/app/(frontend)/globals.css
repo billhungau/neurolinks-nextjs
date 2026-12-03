@@ -4245,9 +4245,9 @@ h3,
 
 @media (min-width: 768px) {
   .about-gallery {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
-    align-items: stretch;
+    align-items: start;
   }
 }
 
@@ -4261,14 +4261,6 @@ h3,
   overflow: hidden;
   border-radius: 10px;
   background: #e8e4dc;
-}
-
-@media (min-width: 768px) {
-  .about-gallery-narrow .about-photo {
-    height: 100%;
-    aspect-ratio: auto;
-    min-height: 16rem;
-  }
 }
 
 .about-gallery figcaption {
