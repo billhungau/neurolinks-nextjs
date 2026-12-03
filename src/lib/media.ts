@@ -30,8 +30,8 @@ export const MEDIA = {
   homeHero: "/media/images/home-hero-banner.jpg",
   homeHeroIntegrated: "/media/images/home-hero-desktop.webp",
   homeHeroMobile: "/media/images/home-hero-portrait.webp",
-  /** Supplied retouched homepage hero (1960×802). Used as-is. */
-  homeHeroRetouched: "/media/images/neurolinks-hero-retouched.webp",
+  /** Supplied clinical-care homepage hero (1755×896). */
+  homeHeroRetouched: "/hero%20image.webp",
   /** Ketamine treatment-room photograph (recliner, window, side table). */
   ketamineHero: "/media/images/ketamine-treatment-room-hero.webp",
   ketamineHeroMobile: "/media/images/ketamine-treatment-room-hero-mobile.webp",
@@ -48,13 +48,13 @@ export const MEDIA = {
 } as const;
 
 /**
- * Homepage hero. The retouched 1960×802 composite is used directly;
+ * Homepage hero. The supplied 1755×896 clinical-care composite is used directly;
  * additional contrast is only a light CSS blend on small screens.
  */
 export const HOME_HERO_ASSET = {
-  local: "/media/images/neurolinks-hero-retouched.webp",
-  width: 1960,
-  height: 802,
+  local: MEDIA.homeHeroRetouched,
+  width: 1755,
+  height: 896,
   restAlt: "",
 } as const;
 
