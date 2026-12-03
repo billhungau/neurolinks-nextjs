@@ -8,7 +8,7 @@ export const LANDING_HEADLINE =
   "Advanced Treatment for Depression When Medication Hasn’t Helped Enough";
 
 export const LANDING_SUPPORTING_LINES = [
-  "Psychiatrist-led TMS and supervised NMDA treatment in Nanaimo",
+  "Psychiatrist-led TMS and in-clinic supervised psychedelic (NMDA) treatment in Nanaimo",
   "Assessment, treatment planning and monitoring tailored to your clinical history.",
 ] as const;
 
@@ -79,7 +79,7 @@ export const LANDING_TREATMENTS = [
   },
   {
     href: "/ketamine-treatment-resistant-depression-nanaimo/",
-    title: "Supervised NMDA Medication Treatment",
+    title: "In-clinic supervised psychedelic (NMDA) treatment",
     benefit:
       "Rapid improvement begins within hours or days—considerably faster than with conventional antidepressants.",
     points: [
