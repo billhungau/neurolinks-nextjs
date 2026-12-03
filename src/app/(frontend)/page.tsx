@@ -200,8 +200,8 @@ challenges`}
               <article className="tx-feature group home-tx-card">
                 <div className="img-frame relative aspect-[16/10]">
                   <Image
-                    src={MEDIA.ketamineHero}
-                    alt="Treatment room with a recliner, window and side table at NeuroLinks"
+                    src="/media/images/Psychedelic_NMDA_Treatment.webp"
+                    alt="Supervised in-clinic care at NeuroLinks"
                     fill
                     sizes={IMG_SIZES.half}
                     loading="lazy"
@@ -349,8 +349,8 @@ challenges`}
             <Reveal>
               <div className="img-frame team-photo relative">
                 <Image
-                  src={MEDIA.team}
-                  alt="Neurolinks team"
+                  src="/media/images/Group_photo.webp"
+                  alt="NeuroLinks clinical team"
                   fill
                   sizes={IMG_SIZES.half}
                   className="object-cover object-[center_20%]"
